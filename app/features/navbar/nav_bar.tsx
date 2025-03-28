@@ -4,15 +4,14 @@ import { CodeBracketIcon } from "@heroicons/react/24/solid";
 import Link from "next/link";
 
 import { MobileMenuButton } from "@/app/features/navbar/mobile_menu_button";
-
 import { NavLinks } from "@/app/features/navbar/nav_links";
 
-import { useMenuToggle } from "./hooks/useMenuToggle";
-import { useNavScroll } from "./hooks/useNavScroll";
+import { useMenuToggle, useNavScroll, useTheme } from "./hooks";
 
 export const Navbar = () => {
   const scrolled = useNavScroll();
   const { isMenuOpen, toggleMenu, closeMenu } = useMenuToggle();
+  const { theme, toggleTheme } = useTheme(); // Используем хук для темы
 
   return (
     <nav
@@ -31,6 +30,15 @@ export const Navbar = () => {
           <div className="hidden items-center lg:flex">
             <NavLinks />
           </div>
+
+          {/* Кнопка переключения темы */}
+          {/*<button*/}
+          {/*  onClick={toggleTheme}*/}
+          {/*  className="text-white dark:text-gray-200"*/}
+          {/*  aria-label="Switch Theme"*/}
+          {/*>*/}
+          {/*  {theme === "light" ? "🌙" : "☀️"}*/}
+          {/*</button>*/}
 
           {/* Mobile Menu Button */}
           <MobileMenuButton isMenuOpen={isMenuOpen} onClick={toggleMenu} />
