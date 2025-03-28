@@ -9,7 +9,7 @@ export const ProseContainer = ({ children }: ProseContainerProps) => {
   // const { theme } = useTheme(); // Получаем текущую тему из хука
 
   const baseClasses =
-    "prose-sm sm:prose lg:prose dark:prose-invert prose-wide p-2 lg:px-6 lg:pb-6 dark:bg-gray-900 dark:text-gray-200";
+    "prose-sm sm:prose lg:prose  prose-wide p-2 lg:px-6 lg:pb-6";
   const imageClasses =
     "prose-img:mx-auto prose-img:rounded-xl prose-img:shadow-md prose-img:border prose-img:border-gray-300";
   const blockquoteClasses =

@@ -2,13 +2,19 @@ import { BookOpenIcon } from "@heroicons/react/24/solid";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getPostWithNavigation } from "@/app/_lib_/services/posts";
+import { Suspense } from "react";
+
+import {
+  getPostWithNavigation,
+  getPublishedPosts,
+} from "@/app/_lib_/services/posts";
 import { NextPrevPageSection } from "@/app/entities/next_prev_page_section";
 import { PageBreadcrumbs } from "@/app/entities/page_breadcrums";
 import { PageHeader } from "@/app/entities/page_header";
 import { PageSection } from "@/app/entities/page_section";
 import { PostTechnicalBlock } from "@/app/entities/post_technical_block";
 import { ProseContainer } from "@/app/entities/prose_container";
+import { PostSkeleton } from "@/app/entities/skeletons/post_skeleton";
 
 export default async function PostDetailsPage({
   params,
@@ -21,9 +27,8 @@ export default async function PostDetailsPage({
   if (!result) {
     notFound();
   }
-
   const { post, prevPost, nextPost } = result;
-
+  // const post = await getPostBySlug(slug);
   if (!post) {
     notFound();
   }
@@ -41,9 +46,11 @@ export default async function PostDetailsPage({
         <PageBreadcrumbs post={post} />
 
         {/* Content Section */}
-        <ProseContainer>
-          <div dangerouslySetInnerHTML={{ __html: post.content }} />
-        </ProseContainer>
+        <Suspense fallback={<PostSkeleton />}>
+          <ProseContainer>
+            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+          </ProseContainer>
+        </Suspense>
 
         <PostTechnicalBlock post={post} />
 
@@ -56,4 +63,12 @@ export default async function PostDetailsPage({
       </article>
     </PageSection>
   );
+}
+
+export async function generateStaticParams() {
+  const posts = await getPublishedPosts();
+
+  return posts.map((post) => ({
+    slug: post.slug,
+  }));
 }

@@ -30,7 +30,7 @@ export const PageHeader: FC<PageHeaderProps> = ({
 
   return (
     <header
-      className={`${backgroundClass} flex items-center space-x-3 px-2 py-8 sm:space-x-4 sm:p-8 ${className}`}
+      className={`${backgroundClass} flex items-center gap-4 px-2 py-2 sm:p-5 ${className}`}
     >
       <Icon className={`h-8 w-8 ${iconColor}`} />
       <h1 className={`text-2xl font-extrabold ${titleColor}`}>{children}</h1>

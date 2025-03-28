@@ -79,7 +79,7 @@ export default function RootLayout({
         {/* Main content */}
         <main
           id="main-content"
-          className="container mx-auto mt-16 flex-grow px-0 py-1 sm:px-6 lg:px-8"
+          className="container mx-auto mt-12 flex-grow px-0 py-1 sm:px-6 lg:px-8"
         >
           {children}
         </main>
