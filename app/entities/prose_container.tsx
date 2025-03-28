@@ -1,6 +1,5 @@
+import clsx from "clsx";
 import { ReactNode } from "react";
-
-import { useTheme } from "@/app/features/navbar/hooks";
 
 interface ProseContainerProps {
   children: ReactNode;
@@ -24,7 +23,13 @@ export const ProseContainer = ({ children }: ProseContainerProps) => {
 
   return (
     <div
-      className={`${baseClasses} ${imageClasses} ${blockquoteClasses} ${tableClasses} ${h3Classes}`}
+      className={clsx(
+        baseClasses,
+        imageClasses,
+        blockquoteClasses,
+        tableClasses,
+        h3Classes,
+      )}
     >
       {children}
     </div>
