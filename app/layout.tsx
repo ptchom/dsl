@@ -1,18 +1,58 @@
-import { Roboto } from "next/font/google"; // Подключаем шрифт Roboto
+import { Metadata, Viewport } from "next";
+import { Roboto } from "next/font/google";
 
 import { ReactNode } from "react";
 
-import type { Metadata } from "next";
+import { Footer } from "@/app/entities/footer";
+import { Navbar } from "@/app/features/navbar/nav_bar";
+
 import "./globals.css";
 
+// Configure Roboto font with optimized loading
 const roboto = Roboto({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-roboto",
 });
 
+// Viewport configuration
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+  ],
+};
+
+// Metadata configuration
 export const metadata: Metadata = {
-  title: "Digital Smart Learning: Build Yourself\n",
-  description: "Digital Smart Learning: Build Yourself\n",
+  title: {
+    template: "%s | Digital Smart Learning",
+    default: "Digital Smart Learning: Build Yourself",
+  },
+  description:
+    "Digital Smart Learning: Build Yourself - Online platform for professional development and self-improvement",
+  keywords: [
+    "learning",
+    "education",
+    "professional development",
+    "online courses",
+  ],
+  authors: [{ name: "Digital Smart Learning Team" }],
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    type: "website",
+    title: "Digital Smart Learning: Build Yourself",
+    description:
+      "Online platform for professional development and self-improvement",
+    siteName: "Digital Smart Learning",
+  },
 };
 
 export default function RootLayout({
@@ -21,11 +61,30 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${roboto.className} bg-gradient-custom flex min-h-screen items-center justify-center p-4 antialiased`}
-      >
-        {children}
+    <html lang="en" className={roboto.variable}>
+      <body className="bg-gradient-custom flex min-h-screen flex-col antialiased">
+        {/* Accessibility skip link */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-blue-600 focus:p-1 focus:text-white"
+        >
+          Skip to content
+        </a>
+
+        {/* Header area with navigation */}
+        <header>
+          <Navbar />
+        </header>
+
+        {/* Main content */}
+        <main
+          id="main-content"
+          className="container mx-auto mt-16 flex-grow px-0 py-1 sm:px-6 lg:px-8"
+        >
+          {children}
+        </main>
+        {/* Simple footer */}
+        <Footer />
       </body>
     </html>
   );

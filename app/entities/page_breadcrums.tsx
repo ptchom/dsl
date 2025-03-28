@@ -1,0 +1,66 @@
+import { ChevronRightIcon, HomeIcon } from "@heroicons/react/24/solid";
+import Link from "next/link";
+import { FC } from "react";
+
+interface Post {
+  title: string;
+  category?: string;
+  subtitle?: string;
+  path?: string;
+}
+
+interface PageBreadcrumbsProps {
+  post: Post;
+  className?: string;
+}
+
+export const PageBreadcrumbs: FC<PageBreadcrumbsProps> = ({
+  post,
+  className = "",
+}) => {
+  const normalizeCategory = (category: string) =>
+    category.charAt(0).toUpperCase() + category.slice(1).toLowerCase();
+
+  return (
+    <nav className={`mt-2 ${className}`}>
+      <ol className="flex items-center space-x-2 text-sm text-neutral-600">
+        {/* Home link */}
+        <li className="flex items-center">
+          <Link
+            href="/"
+            title="Главная"
+            className="flex items-baseline transition-colors hover:text-neutral-800"
+          >
+            <HomeIcon className="relative top-[-1px] mr-1 h-4 w-4" />
+          </Link>
+        </li>
+
+        {/* Category link */}
+        {post.category && (
+          <>
+            <li>
+              <ChevronRightIcon className="h-4 w-4 text-neutral-400" />
+            </li>
+            <li className="flex items-center">
+              <Link
+                href={`/${post.category.toLowerCase()}`}
+                title={`Все статьи в разделе ${normalizeCategory(post.category)}`}
+                className="transition-colors hover:text-neutral-800"
+              >
+                {normalizeCategory(post.category)}
+              </Link>
+            </li>
+          </>
+        )}
+
+        {/* Current post */}
+        <li className="flex items-center">
+          <ChevronRightIcon className="mr-1 h-4 w-4 text-neutral-400" />
+          <span className="font-medium text-neutral-700" title={post.subtitle}>
+            {post.title}
+          </span>
+        </li>
+      </ol>
+    </nav>
+  );
+};

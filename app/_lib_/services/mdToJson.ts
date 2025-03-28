@@ -1,0 +1,77 @@
+import matter from "gray-matter";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import rehypeExternalLinks from "rehype-external-links";
+import rehypeSlug from "rehype-slug";
+import rehypeStringify from "rehype-stringify";
+import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import remarkToc from "remark-toc";
+import { unified } from "unified";
+
+import { Post } from "@/app/_lib_/types";
+
+import {
+  formatPostDate,
+  processMarkdownImages,
+  getPostUrl,
+  getAnnounce,
+} from "./";
+
+/**
+ * Converts markdown data into an Article with HTML content using remark/rehype
+ * @param src - The raw Markdown source
+ * @returns An Article object containing the parsed metadata and HTML content, or null if there was an error
+ */
+export const rowMDDataToJson = async (src: string): Promise<Post | null> => {
+  try {
+    // Parse the front matter and content using gray-matter
+    const srcWithNewImages = processMarkdownImages(src);
+    const parsedContent = matter(srcWithNewImages);
+    const metaData = parsedContent.data;
+
+    // Process the date using the new formatPostDate function
+    const formattedDate = formatPostDate(metaData.date);
+
+    // Process markdown content to HTML using remark/rehype with GFM support for tables
+    const processor = unified()
+      .use(remarkParse, {
+        commonmark: true,
+        pedantic: false,
+      })
+      .use(remarkGfm)
+      .use(remarkToc, { heading: "Table of Contents" })
+      .use(remarkRehype, { allowDangerousHtml: true })
+      .use(rehypeSlug)
+      .use(rehypeAutolinkHeadings)
+      .use(rehypeExternalLinks, { target: "_blank" })
+      .use(rehypeStringify, { allowDangerousHtml: true });
+
+    const result = await processor.process(parsedContent.content);
+    // console.log(result); // Выведите результат на каждом шаге
+
+    const content = String(result);
+
+    // Генерируем анонс статьи
+    const announce = getAnnounce(content);
+
+    const category = metaData.category?.toLowerCase();
+    const slug = metaData.slug || "";
+    const path = getPostUrl(slug, category);
+    const images = metaData.images || [];
+    return {
+      ...metaData,
+      date: formattedDate,
+      content,
+      announce,
+      category,
+      images,
+      slug,
+      path,
+      title: metaData.title || "",
+    };
+  } catch (error) {
+    console.error(`Error parsing markdown data: ${error}`);
+    return null;
+  }
+};
