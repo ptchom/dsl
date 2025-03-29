@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 
 import { Footer } from "@/app/entities/footer";
 import { Navbar } from "@/app/features/navbar/nav_bar";
-
+//
 import "./globals.css";
 
 // Configure Roboto font with optimized loading

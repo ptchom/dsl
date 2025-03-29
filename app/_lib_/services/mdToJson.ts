@@ -45,6 +45,7 @@ export const rowMDDataToJson = async (src: string): Promise<Post | null> => {
       .use(rehypeSlug)
       .use(rehypeAutolinkHeadings)
       .use(rehypeExternalLinks, { target: "_blank" })
+      // TODO: add code highlight
       .use(rehypeStringify, { allowDangerousHtml: true });
 
     const result = await processor.process(parsedContent.content);

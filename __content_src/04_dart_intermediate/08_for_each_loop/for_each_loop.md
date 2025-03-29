@@ -1,12 +1,12 @@
 ---
-draft: false
+draft: true
 title: 'For Each Loop в Dart'
 subtitle: 'Элегантная работа с коллекциями'
 description: 'Подробное руководство по использованию цикла for each в Dart: синтаксис, примеры кода и практические рекомендации для эффективной обработки коллекций'
 date: '24/03/2025'
 author: 'andron13'
 category: "dart"
-level: "basic"
+level: "intermediate"
 nodetype: "article"
 tags: [foreach, loop, collection, dart, цикл, коллекции, итерация]
 weight: 99

@@ -1,12 +1,12 @@
 ---
-draft: false
+draft: true
 title: 'Чтение файлов в Dart'
 subtitle: 'Простейшие способы работы с файлами'
 description: 'Руководство по базовым методам чтения файлов в Dart с примерами кода и пояснениями'
 date: '23/03/2025'
 author: 'andron13'
 category: "dart"
-level: "basic"
+level: "intermediate"
 nodetype: "article"
 tags: [file, io, dart, чтение файлов, ввод-вывод]
 weight: 99

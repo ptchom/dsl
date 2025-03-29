@@ -1,0 +1,33 @@
+/*Styles for MD - use prose*/
+
+/*.prose h3 {*/
+/*    font-size: 2em;*/
+/*    font-weight: bold;*/
+/*    margin-bottom: 1em;*/
+/*    color: #a855f7;*/
+/*}*/
+
+.prose-wide {
+  max-width: 100ch;
+}
+
+@layer base {
+  /*pre {*/
+  /*  background-color: #f5f5f5 !important;*/
+  /*  padding: 1em !important;*/
+  /*  border-radius: 0.5em !important;*/
+  /*  overflow-x: auto !important;*/
+  /*  color: #0a0a0a !important;*/
+  /*}*/
+}
+
+@layer components {
+  /*td {*/
+  /*  text-align: center;*/
+  /*}*/
+}
+
+/*!* Моноширинный шрифт для pre *!*/
+/*pre {*/
+/*    font-family: "Courier New", monospace !important;*/
+/*}*/

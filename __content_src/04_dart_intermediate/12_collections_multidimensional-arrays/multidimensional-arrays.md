@@ -1,12 +1,12 @@
 ---
-draft: false
+draft: true
 title: 'Многомерные массивы в Dart'
 subtitle: 'Создание и использование многомерных структур данных'
 description: 'Как работать с многомерными массивами в Dart: создание, манипуляция и практические примеры использования для календарей и других задач'
 date: '23/03/2025'
 author: 'andron13'
 category: "dart"
-level: "basic"
+level: "intermediate"
 nodetype: "article"
 tags: [List, array, collection, dart, многомерные массивы, матрицы]
 weight: 99

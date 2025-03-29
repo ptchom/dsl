@@ -4,16 +4,13 @@ title: 'Как и зачем создавать проекты на Dart'
 subtitle: 'Обзор процесса создания проектов на языке Dart и его преимущества'
 description: 'Детальное объяснение, зачем создавать проекты на Dart, как настроить среду для разработки и какие возможности открывает использование Dart в реальных проектах.'
 date: '24/02/2025'
-author: 'andron13'
-category: 'Dart для начинающих'
-nodetype: 'educational article'
-tags: [Dart, проекты, настройки, SDK]
+category: "dart"
+level: "intermediate"
+nodetype: "article"
+tags: [setup]
 weight: 90
 slug: why-and-how-to-create-dart-projects
 images: dart-project-setup.png
----
-
-
 ---
 
 # Как и зачем создавать проекты на Dart

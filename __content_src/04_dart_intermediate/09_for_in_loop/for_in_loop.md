@@ -1,12 +1,12 @@
 ---
-draft: false
+draft: true
 title: 'For In Loop в Dart'
 subtitle: 'Элегантная итерация по коллекциям'
 description: 'Подробное руководство по использованию цикла for-in в Dart: синтаксис, примеры кода и практические рекомендации для эффективной обработки элементов коллекций'
 date: '24/03/2025'
 author: 'andron13'
 category: "dart"
-level: "basic"
+level: "intermediate"
 nodetype: "article"
 tags: [forin, loop, collection, dart, цикл, коллекции, итерация]
 weight: 99

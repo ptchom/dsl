@@ -22,7 +22,7 @@ export const PageBreadcrumbs: FC<PageBreadcrumbsProps> = ({
     category.charAt(0).toUpperCase() + category.slice(1).toLowerCase();
 
   return (
-    <nav className={`mt-2 ${className}`}>
+    <nav className={`mt-2 ml-2 ${className}`}>
       <ol className="flex items-center space-x-2 text-sm text-neutral-600">
         {/* Home link */}
         <li className="flex items-center">

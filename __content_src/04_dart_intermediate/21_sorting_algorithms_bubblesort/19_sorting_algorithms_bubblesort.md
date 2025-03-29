@@ -1,12 +1,12 @@
 ---
-draft: false
+draft: true
 title: 'Алгоритм Bubble Sort в Dart'
 subtitle: 'Реализация и анализ пузырьковой сортировки'
 description: 'Подробное руководство по реализации алгоритма пузырьковой сортировки (Bubble Sort) в Dart: принцип работы, примеры кода, анализ сложности и практические рекомендации'
 date: '24/03/2025'
 author: 'andron13'
 category: "dart"
-level: "basic"
+level: "intermediate"
 nodetype: "article"
 tags: [algorithm, sorting, bubblesort, dart, алгоритм, сортировка, пузырьковая]
 weight: 99

@@ -4,9 +4,9 @@ title: 'Dart: руны и графемные кластеры'
 subtitle: 'Работа с Unicode-символами и сложными символами в Dart'
 description: 'Разбираем руны и графемные кластеры в Dart: их применение для работы с Unicode, обработка многобайтовых символов и сложных текстовых структур.'
 date: '14/02/2025'
-author: 'andron13'
-category: 'Introduction to Dart'
-nodetype: 'educational article'
+category: "dart"
+level: "intermediate"
+nodetype: "article"
 tags: [руны, unicode, текст]
 weight: 87
 slug: runes-and-grapheme-clusters

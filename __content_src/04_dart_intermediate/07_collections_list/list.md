@@ -1,12 +1,12 @@
 ---
-draft: false
+draft: true
 title: 'List - работа с массивами в Dart'
 subtitle: 'Базовые операции и примеры использования'
 description: 'Подробное руководство по работе с массивами (List) в Dart: создание, методы, примеры кода и практические рекомендации для разработчиков'
 date: '23/03/2025'
 author: 'andron13'
 category: "dart"
-level: "basic"
+level: "intermediate"
 nodetype: "article"
 tags: [List, array, collection, dart, массив, коллекции]
 weight: 99

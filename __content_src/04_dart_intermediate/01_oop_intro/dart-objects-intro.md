@@ -6,7 +6,7 @@ description: 'Базовое знакомство с созданием и ис�
 date: '23/03/2025'
 author: 'andron13'
 category: "dart"
-level: "basic"
+level: "intermediate"
 nodetype: "article"
 tags: [dart, oop, objects, class]
 weight: 98

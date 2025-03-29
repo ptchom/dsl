@@ -3,6 +3,7 @@ name: 🔄 Refactoring Issue
 about: Report an area of the code that requires refactoring.
 title: ''
 labels: refactor
+assignees: ''
 ---
 
 ## 📝 Describe the refactoring task

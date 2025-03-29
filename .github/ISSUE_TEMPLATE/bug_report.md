@@ -1,5 +1,5 @@
 ---
-name: "Bug Report"
+name: 🐞 Bug Report
 about: "Report an issue to help us improve"
 title: "[Bug] Short description"
 labels: bug

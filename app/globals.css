@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./custom-prose.css";
+
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
@@ -36,17 +38,4 @@ body {
 
 .bg-gradient-custom {
   background: linear-gradient(to right, #6366f1, #a855f7, #ec4899);
-}
-
-/*Styles for MD - use prose*/
-
-/*
-.prose h1 {
-    font-size: 2em;
-    font-weight: bold;
-    margin-bottom: 1em;
-}
-*/
-.prose-wide {
-  max-width: 100ch;
 }

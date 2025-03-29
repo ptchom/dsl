@@ -3,6 +3,7 @@ name: 🗃 Data Issue
 about: Create an issue to fix data problems
 title: ''
 labels: data issue
+assignees: ''
 ---
 
 ## ❗ What is Wrong
