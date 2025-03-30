@@ -23,13 +23,13 @@ export const PageBreadcrumbs: FC<PageBreadcrumbsProps> = ({
 
   return (
     <nav className={`mt-2 ml-2 ${className}`}>
-      <ol className="flex items-center space-x-2 text-sm text-neutral-600">
+      <ol className="flex items-center space-x-2 text-sm text-neutral-600 dark:text-neutral-300">
         {/* Home link */}
         <li className="flex items-center">
           <Link
             href="/"
             title="Главная"
-            className="flex items-baseline transition-colors hover:text-neutral-800"
+            className="flex items-baseline transition-colors hover:text-neutral-800 dark:hover:text-neutral-100"
           >
             <HomeIcon className="relative top-[-1px] mr-1 h-4 w-4" />
           </Link>
@@ -39,13 +39,13 @@ export const PageBreadcrumbs: FC<PageBreadcrumbsProps> = ({
         {post.category && (
           <>
             <li>
-              <ChevronRightIcon className="h-4 w-4 text-neutral-400" />
+              <ChevronRightIcon className="h-4 w-4 text-neutral-400 dark:text-neutral-500" />
             </li>
             <li className="flex items-center">
               <Link
                 href={`/${post.category.toLowerCase()}`}
                 title={`Все статьи в разделе ${normalizeCategory(post.category)}`}
-                className="transition-colors hover:text-neutral-800"
+                className="transition-colors hover:text-neutral-800 dark:hover:text-neutral-100"
               >
                 {normalizeCategory(post.category)}
               </Link>
@@ -55,8 +55,11 @@ export const PageBreadcrumbs: FC<PageBreadcrumbsProps> = ({
 
         {/* Current post */}
         <li className="flex items-center">
-          <ChevronRightIcon className="mr-1 h-4 w-4 text-neutral-400" />
-          <span className="font-medium text-neutral-700" title={post.subtitle}>
+          <ChevronRightIcon className="mr-1 h-4 w-4 text-neutral-400 dark:text-neutral-500" />
+          <span
+            className="font-medium text-neutral-700 dark:text-neutral-200"
+            title={post.subtitle}
+          >
             {post.title}
           </span>
         </li>

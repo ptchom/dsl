@@ -1,15 +1,14 @@
 import matter from "gray-matter";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeExternalLinks from "rehype-external-links";
-import rehypeSlug from "rehype-slug";
+import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
-import remarkToc from "remark-toc";
 import { unified } from "unified";
 
 import { Post } from "@/app/_lib_/types";
+
+import { ThemeEnum } from "@/app/_lib_/types/theme.type";
 
 import {
   formatPostDate,
@@ -35,17 +34,20 @@ export const rowMDDataToJson = async (src: string): Promise<Post | null> => {
 
     // Process markdown content to HTML using remark/rehype with GFM support for tables
     const processor = unified()
+      .use(remarkGfm)
       .use(remarkParse, {
         commonmark: true,
         pedantic: false,
       })
-      .use(remarkGfm)
-      .use(remarkToc, { heading: "Table of Contents" })
       .use(remarkRehype, { allowDangerousHtml: true })
-      .use(rehypeSlug)
-      .use(rehypeAutolinkHeadings)
-      .use(rehypeExternalLinks, { target: "_blank" })
-      // TODO: add code highlight
+      .use(rehypePrettyCode, {
+        theme: ThemeEnum.ROSE_PINE_DAWN,
+        keepBackground: true,
+      })
+      // .use(remarkToc, { heading: "Table of Contents" })
+      // .use(rehypeSlug)
+      // .use(rehypeAutolinkHeadings)
+      // .use(rehypeExternalLinks, { target: "_blank" })
       .use(rehypeStringify, { allowDangerousHtml: true });
 
     const result = await processor.process(parsedContent.content);

@@ -5,8 +5,8 @@ interface PageSectionProps {
 }
 
 export const PageSection: FC<PageSectionProps> = ({ children }) => (
-  <section className="mx-auto max-w-4xl px-2 sm:px-8">
-    <div className="overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-gray-100">
+  <section className="mx-auto max-w-4xl">
+    <div className="overflow-hidden rounded-3xl bg-white text-gray-800 shadow-2xl ring-1 ring-gray-100 dark:bg-gray-900 dark:text-gray-200">
       {children}
     </div>
   </section>

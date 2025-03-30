@@ -3,6 +3,8 @@ import {
   CogIcon,
   ArrowRightIcon,
   BookOpenIcon,
+  ExclamationTriangleIcon,
+  InformationCircleIcon,
 } from "@heroicons/react/24/solid";
 import Link from "next/link";
 
@@ -16,17 +18,20 @@ export default function Home() {
       <PageHeader icon={BookOpenIcon} iconColor="text-emerald-400">
         Уроки программирования онлайн: от новичка до профи
       </PageHeader>
-      <article className="my-1 block p-6">
+      <article
+        // bg-white dark:bg-[#191919] text-[#37352f] dark:text-[#ffffffcf]
+        className="my-1 block bg-white p-6 text-gray-800 dark:bg-gray-900 dark:text-gray-200"
+      >
         <div>
-          <h3 className="mb-3 flex items-center text-xl font-semibold text-gray-800">
+          <h3 className="mb-3 flex items-center gap-3 text-xl font-semibold">
             <BeakerIcon className="h-6 w-6 text-indigo-600" />
             Текущие курсы
           </h3>
-          <ul className="space-y-2">
-            <li className="group">
+          <ul className="gap2 flex list-disc flex-col pl-6">
+            <li className="group transition-colors">
               <Link
                 href="/dart"
-                className="flex items-center text-gray-700 transition-all duration-300 ease-in-out hover:text-indigo-600"
+                className="flex items-center transition-all duration-300 ease-in-out hover:text-indigo-600"
               >
                 <span className="border-b border-gray-300 transition-all group-hover:border-indigo-600">
                   Введение в Dart
@@ -38,11 +43,11 @@ export default function Home() {
         </div>
 
         <div>
-          <h3 className="my-3 flex items-center text-xl font-semibold text-gray-800">
-            <CogIcon className="mr-2 h-6 w-6 text-indigo-600" />
+          <h3 className="my-3 flex items-center gap-3 text-xl font-semibold">
+            <CogIcon className="h-6 w-6 text-indigo-600" />
             Курсы в разработке
           </h3>
-          <ul className="list-disc space-y-1 pl-6 text-gray-600">
+          <ul className="gap2 flex list-disc flex-col pl-6">
             {[
               "Основы Git",
               "Введение в Linux",
@@ -51,14 +56,14 @@ export default function Home() {
               "JavaScript для начинающих",
               "Основы веб-верстки",
             ].map((course, index) => (
-              <li key={index} className="transition-colors hover:text-gray-800">
+              <li key={index} className="group transition-colors">
                 {course}
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="p-4 text-sm text-gray-600">
+        <p className="p-4">
           Полезные материалы, практические задачи и разбор сложных тем для
           начинающих разработчиков, студентов и всех, кто изучает
           программирование. Доступные объяснения, примеры кода и советы для
@@ -68,18 +73,22 @@ export default function Home() {
           Развивайтесь в своем темпе, изучая языки программирования, алгоритмы и
           лучшие практики от опытных разработчиков.
         </p>
+        <p className="mb-2 flex flex-row px-2">
+          <ExclamationTriangleIcon className="mx-2 h-6 w-6 text-orange-400" />
+          Сайт находится в стадии разработки и некоторые вещи пока не работают
+          или работают не так, как надо. Один из примеров — тёмная тема.
+        </p>
+        <p className="my-2 flex max-w-fit flex-row rounded-xl border border-gray-200 p-2 text-sm">
+          <InformationCircleIcon className="mx-2 h-6 w-6 text-blue-500" />
+          Видео-уроки со временем будут доступны на YouTube и Udemy
+        </p>
 
-        <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
-          <p className="mb-2 text-sm text-gray-600">
-            <span className="font-medium">💡 Информация:</span> Видео-уроки
-            будут доступны на YouTube и Udemy
-          </p>
-        </div>
         <div className="flex flex-wrap gap-2">
           {TAGS.map((tag, index) => (
             <span
               key={index}
-              className="rounded-full bg-indigo-50 px-3 py-1 text-xs text-indigo-700 transition-colors hover:bg-indigo-100"
+              // bg-white p-6 text-[#37352f] dark:bg-[#191919] dark:text-[#ffffffcf]
+              className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-800 transition-colors hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
             >
               {tag}
             </span>

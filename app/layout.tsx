@@ -5,8 +5,10 @@ import { ReactNode } from "react";
 
 import { Footer } from "@/app/entities/footer";
 import { Navbar } from "@/app/features/navbar/nav_bar";
+
 //
 import "./globals.css";
+import ThemeProvider from "./_lib_/theme/theme-provider";
 
 // Configure Roboto font with optimized loading
 const roboto = Roboto({
@@ -63,28 +65,34 @@ export default function RootLayout({
   return (
     <html lang="en" className={roboto.variable}>
       <body className="bg-gradient-custom flex min-h-screen flex-col antialiased">
-        {/* Accessibility skip link */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-blue-600 focus:p-1 focus:text-white"
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
         >
-          Skip to content
-        </a>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-blue-600 focus:p-1 focus:text-white"
+          >
+            Skip to content
+          </a>
 
-        {/* Header area with navigation */}
-        <header>
+          {/* Header area with navigation */}
           <Navbar />
-        </header>
 
-        {/* Main content */}
-        <main
-          id="main-content"
-          className="container mx-auto mt-12 flex-grow px-0 py-1 sm:px-6 lg:px-8"
-        >
-          {children}
-        </main>
-        {/* Simple footer */}
-        <Footer />
+          {/* Main content */}
+          <main
+            id="main-content"
+            // className="bg-white dark:bg-[#191919] text-[#37352f] dark:text-[#ffffffcf]"
+            className="container mx-auto mt-12 flex-grow px-0 py-1 sm:px-6 lg:px-8"
+          >
+            {children}
+          </main>
+          {/* Simple footer */}
+          <Footer />
+        </ThemeProvider>
+        {/* Accessibility skip link */}
       </body>
     </html>
   );

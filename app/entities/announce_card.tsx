@@ -13,21 +13,25 @@ interface AnnounceCardProps {
 export const AnnounceCard: FC<AnnounceCardProps> = ({ post, index }) => (
   <Link
     href={post.path}
-    className={`flex transform items-center justify-between gap-8 rounded-lg border border-gray-100 p-3 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-blue-200 hover:bg-blue-50 hover:shadow-lg ${index % 2 === 0 ? "bg-gray-100" : "bg-white"}`}
+    className={`flex transform items-center justify-between gap-8 rounded-lg border border-gray-200 p-3 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-blue-300 hover:bg-blue-100 hover:shadow-lg dark:border-gray-700 dark:hover:border-blue-500 dark:hover:bg-blue-900/30 ${
+      index % 2 === 0
+        ? "bg-gray-100 dark:bg-gray-800"
+        : "bg-white dark:bg-gray-900"
+    }`}
   >
     {post.category && <CategoryIcon category={post.category as Category} />}
     <div className="flex-1">
-      <h2 className="mb-2 text-xl font-semibold text-gray-800 hover:text-blue-600">
+      <h2 className="mb-2 text-xl font-semibold text-gray-800 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400">
         {index + 1}. {post.title}
       </h2>
-      <div className="mb-1 flex flex-col gap-2 text-sm text-gray-500 sm:flex-row">
+      <div className="mb-1 flex flex-col gap-2 text-sm text-gray-600 sm:flex-row dark:text-gray-300">
         {post.date && <span>{formatCompactDate(post.date)}</span>}
         {post.tags && (
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag, tagIndex) => (
               <span
                 key={`${index}-${tagIndex}`}
-                className="rounded-full bg-blue-50 px-2 py-1 text-xs whitespace-nowrap"
+                className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-800 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-700"
               >
                 {tag}
               </span>
@@ -35,7 +39,9 @@ export const AnnounceCard: FC<AnnounceCardProps> = ({ post, index }) => (
           </div>
         )}
       </div>
-      <div>{post.description || "Learn something new today!"}</div>
+      <div className="text-gray-700 dark:text-gray-300">
+        {post.description || "Learn something new today!"}
+      </div>
     </div>
   </Link>
 );

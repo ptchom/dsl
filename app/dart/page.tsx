@@ -30,7 +30,7 @@ export default async function Page() {
         <h3 className="text-lg font-semibold">
           Базовый курс - <span className="italic">basic</span>
         </h3>
-        <p className="text-gray-600">
+        <p className="">
           Освой основы Dart! Этот курс — первый и самый важный шаг в мир
           разработки на Dart. Наглядные примеры и практические задания помогут
           набить базу.
@@ -44,7 +44,7 @@ export default async function Page() {
         <h2 className="text-lg font-semibold">
           Продвинутый курс - <span className="italic">intermediate</span>
         </h2>
-        <p className="text-gray-600">
+        <p className="">
           Готов вывести свои навыки Dart на новый уровень? Продолжаем дальше
           разберём сложные структуры, научимся работать с объектами и писать
           тесты. Продолжай развитие и становись профи!
@@ -59,7 +59,7 @@ export default async function Page() {
         <h2 className="text-lg font-semibold">
           Продвинутый курс - <span className="italic">advancedPosts</span>
         </h2>
-        <p className="text-gray-600">
+        <p className="">
           Скоро, очень скоро!{" "}
           <span className="italic">ℹ️ Статьи появляются по мере написания</span>
         </p>

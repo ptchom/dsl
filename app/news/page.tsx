@@ -10,7 +10,7 @@ export default function NewsPage() {
         Новости
       </PageHeader>
 
-      <div className="prose prose-wide flex flex-col justify-start p-6">
+      <div className="flex flex-col justify-start gap-2 p-6">
         <p>
           В этом разделе будут размещены все важные новости и обновления. На
           данный момент новостей нет, но они появятся скоро!
