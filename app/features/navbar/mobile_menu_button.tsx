@@ -1,4 +1,4 @@
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
 import clsx from "clsx";
 import { FC } from "react";
 
@@ -11,11 +11,10 @@ interface MobileMenuButtonProps {
 export const MobileMenuButton: FC<MobileMenuButtonProps> = ({
   isMenuOpen,
   onClick,
-  breakpoint = "md",
 }) => (
   <button
     onClick={onClick}
-    className={clsx("text-white focus:outline-none md:hidden")}
+    className={clsx("text-white")}
     aria-label="Toggle menu"
   >
     {isMenuOpen ? (

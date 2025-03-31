@@ -4,6 +4,7 @@ import { CodeBracketIcon } from "@heroicons/react/24/solid";
 import clsx from "clsx";
 import Link from "next/link";
 
+import ThemeToggle from "@/app/_lib_/theme/theme-toggle";
 import { MobileMenuButton } from "@/app/features/navbar/mobile_menu_button";
 import { NavLinks } from "@/app/features/navbar/nav_links";
 
@@ -29,11 +30,15 @@ export const Navbar = () => {
             {/* hidden lg:flex */}
             <div className={clsx("hidden items-center md:flex")}>
               <NavLinks />
+              <ThemeToggle />
             </div>
             {/*</button>*/}
 
             {/*Mobile Menu Button */}
-            <MobileMenuButton isMenuOpen={isMenuOpen} onClick={toggleMenu} />
+            <div className="flex gap-10 md:hidden">
+              <ThemeToggle />
+              <MobileMenuButton isMenuOpen={isMenuOpen} onClick={toggleMenu} />
+            </div>
           </div>
         </div>
         {/*Mobile Menu*/}

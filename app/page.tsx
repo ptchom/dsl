@@ -1,3 +1,4 @@
+"use client";
 import {
   BeakerIcon,
   CogIcon,
@@ -8,13 +9,20 @@ import {
 } from "@heroicons/react/24/solid";
 import Link from "next/link";
 
+import { useThemeLogger } from "@/app/_lib_/theme/use-theme-logger";
 import { PageHeader } from "@/app/entities/page_header";
 import { PageSection } from "@/app/entities/page_section";
 
 export default function Home() {
   const TAGS = ["open source", "бесплатно", "онлайн обучение", "войти в IT"];
+  const { theme, systemTheme, isMounted, logTheme } = useThemeLogger();
+  // TODO: remove this devMode variable
+  const devMode = true;
+  if (!isMounted) return null;
   return (
     <PageSection>
+      {devMode && theme && <p>Активная тема: {theme}</p>}
+      {devMode && systemTheme && <p>Системная тема: {systemTheme}</p>}
       <PageHeader icon={BookOpenIcon} iconColor="text-emerald-400">
         Уроки программирования онлайн: от новичка до профи
       </PageHeader>
@@ -76,7 +84,8 @@ export default function Home() {
         <p className="mb-2 flex flex-row px-2">
           <ExclamationTriangleIcon className="mx-2 h-6 w-6 text-orange-400" />
           Сайт находится в стадии разработки и некоторые вещи пока не работают
-          или работают не так, как надо. Один из примеров — тёмная тема.
+          или работают не так, как надо. Один из примеров —
+          тёмная/светлая/системная темы.
         </p>
         <p className="my-2 flex max-w-fit flex-row rounded-xl border border-gray-200 p-2 text-sm">
           <InformationCircleIcon className="mx-2 h-6 w-6 text-blue-500" />

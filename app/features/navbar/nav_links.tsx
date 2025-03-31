@@ -2,7 +2,6 @@ import Link from "next/link";
 import { FC } from "react";
 
 import { NAV_LINKS } from "@/app/_config_/constants/nav_links";
-import ThemeToggle from "@/app/_lib_/theme/theme-toggle";
 
 interface NavLinksProps {
   mobile?: boolean;
@@ -32,7 +31,6 @@ export const NavLinks: FC<NavLinksProps> = ({
           </span>
         </Link>
       ))}
-      <ThemeToggle />
     </>
   );
 };
