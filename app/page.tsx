@@ -9,20 +9,13 @@ import {
 } from "@heroicons/react/24/solid";
 import Link from "next/link";
 
-import { useThemeLogger } from "@/app/_lib_/theme/use-theme-logger";
 import { PageHeader } from "@/app/entities/page_header";
 import { PageSection } from "@/app/entities/page_section";
 
 export default function Home() {
   const TAGS = ["open source", "бесплатно", "онлайн обучение", "войти в IT"];
-  const { theme, systemTheme, isMounted, logTheme } = useThemeLogger();
-  // TODO: remove this devMode variable
-  const devMode = true;
-  if (!isMounted) return null;
   return (
     <PageSection>
-      {devMode && theme && <p>Активная тема: {theme}</p>}
-      {devMode && systemTheme && <p>Системная тема: {systemTheme}</p>}
       <PageHeader icon={BookOpenIcon} iconColor="text-emerald-400">
         Уроки программирования онлайн: от новичка до профи
       </PageHeader>
