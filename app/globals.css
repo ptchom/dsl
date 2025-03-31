@@ -9,9 +9,9 @@
   --foreground: #171717;
 }
 
-[data-theme='dark'] {
-    --foreground: #171717;
-    --background: #ffffff;
+[data-theme="dark"] {
+  --foreground: #171717;
+  --background: #ffffff;
 }
 
 @theme inline {
