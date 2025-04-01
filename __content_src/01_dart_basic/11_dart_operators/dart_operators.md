@@ -1,16 +1,16 @@
 ---
 draft: false
-title: 'Операторы в Dart'
+title: 'Операторы'
 subtitle: 'Полный обзор операторов в Dart'
 description: 'Операторы в Dart: полный обзор арифметических, логических, сравнений и присваиваний. Разбираем синтаксис и примеры использования для каждого типа операторов.'
 date: '22/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: [операторы, синтаксис]
 weight: 950
-slug: dart-operators
+slug: operators
 images: dart-operators.png
 ---
 

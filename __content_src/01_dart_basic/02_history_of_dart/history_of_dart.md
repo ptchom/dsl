@@ -7,7 +7,7 @@ date: '13/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: [история, программирование, язык программирования]
 weight: 995
 slug: history-of-dart

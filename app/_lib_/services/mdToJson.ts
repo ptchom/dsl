@@ -60,7 +60,12 @@ export const rowMDDataToJson = async (src: string): Promise<Post | null> => {
 
     const category = metaData.category?.toLowerCase();
     const slug = metaData.slug || "";
-    const path = getPostUrl(slug, category);
+    const path = getPostUrl(
+      slug,
+      category,
+      metaData.level,
+      metaData.contentType,
+    );
     const images = metaData.images || [];
     return {
       ...metaData,

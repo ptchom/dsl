@@ -1,12 +1,10 @@
 import { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
-
 import { ReactNode } from "react";
 
 import { Footer } from "@/app/entities/footer";
 import { Navbar } from "@/app/features/navbar/nav_bar";
 
-//
 import "./globals.css";
 import ThemeProvider from "./_lib_/theme/theme-provider";
 
@@ -29,41 +27,13 @@ export const viewport: Viewport = {
   ],
 };
 
-// Metadata configuration
-export const metadata: Metadata = {
-  title: {
-    template: "%s | Digital Smart Learning",
-    default: "Digital Smart Learning: Build Yourself",
-  },
-  description:
-    "Digital Smart Learning: Build Yourself - Online platform for professional development and self-improvement",
-  keywords: [
-    "learning",
-    "education",
-    "professional development",
-    "online courses",
-  ],
-  authors: [{ name: "Digital Smart Learning Team" }],
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-icon.png",
-  },
-  openGraph: {
-    type: "website",
-    title: "Digital Smart Learning: Build Yourself",
-    description:
-      "Online platform for professional development and self-improvement",
-    siteName: "Digital Smart Learning",
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className={roboto.variable}>
+    <html lang="ru" className={roboto.variable}>
       <body className="bg-gradient-custom flex min-h-screen flex-col antialiased">
         <ThemeProvider
           attribute="class"
@@ -97,3 +67,33 @@ export default function RootLayout({
     </html>
   );
 }
+
+// Metadata configuration
+export const metadata: Metadata = {
+  title: {
+    template: "%s | онлайн",
+    default: "Бесплатные компьютерные курсы | Обучение для всех",
+  },
+  description:
+    "Онлайн-курсы по программированию, веб-разработке, дизайну и IT. Обучение для всех! - DSL.BY - Digital Smart Learning",
+  keywords: [
+    "бесплатные курсы",
+    "онлайн-обучение",
+    "программирование",
+    "веб-разработка",
+    "дизайн",
+    "IT-образование",
+  ],
+  authors: [{ name: "DSL.BY - Команда Digital Smart Learning" }],
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    type: "website",
+    title: "Бесплатные компьютерные курсы | DSL.BY - Digital Smart Learning",
+    description:
+      "Образовательная платформа с бесплатными курсами по программированию, дизайну и IT. Учись бесплатно и развивай свои навыки!",
+    siteName: "Компьютерные курсы",
+  },
+};

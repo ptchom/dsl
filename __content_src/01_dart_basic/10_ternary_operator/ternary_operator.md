@@ -1,13 +1,13 @@
 ---
 draft: false
-title: 'Dart: тернарный оператор'
+title: 'Тернарный оператор'
 subtitle: 'Использование тернарного оператора для кратких условий в Dart'
 description: 'Тернарный оператор в Dart: изучаем синтаксис, примеры использования и преимущества для упрощения условий и сокращения кода.'
 date: '22/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: [тернарный оператор, операторы, условия, синтаксический сахар]
 weight: 955
 slug: ternary-operator

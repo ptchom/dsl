@@ -1,14 +1,14 @@
 ---
 draft: false
-title: 'Dart: циклы for и do while'
+title: 'Циклы for и do while'
 subtitle: 'Использование циклов for и do while в Dart'
 description: 'Циклы for и do while в Dart: разбираем синтаксис, ключевые особенности и примеры использования для разных задач.'
 date: '22/02/2025'
 author: 'andron13'
 category: "dart"
 level: basic
-nodetype: "article"
-tags: [циклы, управление потоком, синтаксический сахар]
+contentType: "lesson"
+tags: [циклы, управление потоком, синтаксический сахар, for, do while]
 weight: 945
 slug: for-and-do-while-loops
 images: for-and-do-while-loops.png

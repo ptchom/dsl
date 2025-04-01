@@ -1,13 +1,13 @@
 ---
 draft: false
-title: 'Основы работы с числами в языке Dart'
+title: 'Основы работы с числами'
 subtitle: 'Основы типов данных и операций'
 description: 'Как в Dart устроена работа с числами: знакомимся с типами int и double, их возможностями, основными операциями и особенностями. Базовые знания, которые пригодятся при работе с числами в любом проекте на Dart.'
 date: '14/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: [числа]
 weight: 990
 slug: numbers-int-double

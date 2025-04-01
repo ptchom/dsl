@@ -1,16 +1,16 @@
 ---
 draft: false
-title: 'String: строки в Dart'
+title: 'String: строки'
 subtitle: 'Работа со строками в языке программирования Dart'
 description: 'Основы работы со строками (String) в Dart: создание, конкатенация, интерполяция, методы и полезные приёмы. Всё, что нужно знать для эффективной работы со строками в Dart.'
 date: '14/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: ['String']
 weight: 985
-slug: 'string-basics'
+slug: 'string'
 images: []
 ---
 

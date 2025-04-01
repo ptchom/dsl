@@ -1,16 +1,16 @@
 ---
 draft: false
-title: 'Рекурсия в Dart'
+title: 'Рекурсия'
 subtitle: 'Элегантные решения сложных задач с помощью рекурсивных функций'
 description: 'Рекурсия в Dart: разберём основы, разберём оптимизацию с хвостовой рекурсией. Простые и элегантные решения для сложных задач.'
 date: '24/03/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
-tags: [рекурсия, алгоритмы]
+contentType: "lesson"
+tags: [рекурсия, алгоритмы, функции]
 weight: 935
-slug: recursion-dart
+slug: recursion
 images: recursion-dart.png
 ---
 

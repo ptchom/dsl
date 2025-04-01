@@ -1,13 +1,13 @@
 ---
 draft: false
-title: 'Boolean: Булевые данные и логические операторы  в Dart'
+title: 'Boolean: Булевые данные и логические операторы'
 subtitle: 'Работа с логическими значениями в языке программирования Dart'
 description: 'Основы работы с булевыми значениями (Boolean) в Dart: создание, логические операторы, операторы сравнения и примеры использования в условиях и выражениях.'
 date: '21/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: ['Boolean', 'Logic']
 weight: 980
 slug: 'boolean'

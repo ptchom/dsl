@@ -1,10 +1,12 @@
 import { BookOpenIcon } from "@heroicons/react/24/solid";
+import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Suspense } from "react";
 
 import {
+  getPostBySlug,
   getPostWithNavigation,
   getPublishedPosts,
 } from "@/app/_lib_/services/posts";
@@ -28,11 +30,13 @@ export default async function PostDetailsPage({
     notFound();
   }
   const { post, prevPost, nextPost } = result;
-  // const post = await getPostBySlug(slug);
   if (!post) {
     notFound();
   }
-
+  const overCategory = [post.category, post.level]
+    .filter(Boolean)
+    .map((item) => item?.toLowerCase())
+    .join("/");
   return (
     <PageSection>
       <article>
@@ -44,7 +48,6 @@ export default async function PostDetailsPage({
         </PageHeader>
         {/* Breadcrumbs */}
         <PageBreadcrumbs post={post} />
-
         {/* Content Section */}
         <Suspense fallback={<PostSkeleton />}>
           <ProseContainer>
@@ -58,7 +61,7 @@ export default async function PostDetailsPage({
         <NextPrevPageSection
           prevPost={prevPost}
           nextPost={nextPost}
-          backLink={post.category?.toLowerCase()}
+          backLink={overCategory}
         />
       </article>
     </PageSection>
@@ -71,4 +74,42 @@ export async function generateStaticParams() {
   return posts.map((post) => ({
     slug: post.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
+
+  if (!post) {
+    return {
+      title: "Статья не найдена",
+      description: "К сожалению, статья не найдена. Попробуйте выбрать другую.",
+    };
+  }
+
+  return {
+    title: `${post.title} | углубленное изучение Dart`,
+    description: post.description || "ещё больше на DSL.BY",
+    authors: [{ name: post.author || "Andrej Podlubnyj" }],
+    keywords: [post.category || "", ...(post.tags || []), "войти в IT"].filter(
+      Boolean,
+    ),
+    creator: post.author || "Andrej Podlubnyj",
+    publisher: "DSL.BY - Digital Smart Learning",
+    icons: {
+      icon: "/favicon.ico",
+      apple: "/apple-icon.png",
+    },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.description || " ещё больше на DSL.BY",
+      siteName: "DSL.BY - Digital Smart Learning",
+      images: post.images ? [post.images[0]] : ["/default-article-image.jpg"],
+    },
+  };
 }

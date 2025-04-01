@@ -1,14 +1,14 @@
 ---
 draft: false
-title: 'Dart: цикл while'
+title: 'Цикл while'
 subtitle: 'Работа с циклом while в Dart'
 description: 'Изучите цикл while в Dart: синтаксис, примеры использования и советы по эффективному применению для управления потоком выполнения в программировании.'
 date: '22/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
-tags: [циклы, управление потоком]
+contentType: "lesson"
+tags: [циклы, while]
 weight: 965
 slug: while-loop
 images: while-loop.png
@@ -20,20 +20,22 @@ images: while-loop.png
 
 ```dart
 void main() {
-	int weekDays = 7;
+  int weekDays = 7;
+  int i = 1;
 
-	for (int i = 1; i < weekDays; i++) {
-		print("------------");
-		print("Новый день");
-		print("Я встаю в шесть утра");
-		print("Иду на завод к восьми");
-		print("Я уже дома");
-		print("Смотрю кино по телевизору");
-		print("Курю с соседом на лестничной клетке");
-		print("Иду спать");
-		print("День подошёл к концу");
-		print("------------");
-	}
+  while (i < weekDays) {
+    print("------------");
+    print("Новый день");
+    print("Я встаю в шесть утра");
+    print("Иду на завод к восьми");
+    print("Я уже дома");
+    print("Смотрю кино по телевизору");
+    print("Курю с соседом на лестничной клетке");
+    print("Иду спать");
+    print("День подошёл к концу");
+    print("------------");
+    i++;
+  }
 }
 ```
 

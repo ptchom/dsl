@@ -47,3 +47,19 @@ export async function getTagByName(
     return null;
   }
 }
+
+export async function getPostsByTag(tagName: string): Promise<Post[]> {
+  try {
+    const allPosts = await getPublishedPosts();
+    const decodedTagName = decodeURIComponent(tagName);
+
+    const postsWithTag = allPosts.filter((post) =>
+      post.tags?.includes(decodedTagName),
+    );
+
+    return postsWithTag;
+  } catch (error) {
+    console.error(`Error getting posts by tag "${tagName}":`, error);
+    return [];
+  }
+}

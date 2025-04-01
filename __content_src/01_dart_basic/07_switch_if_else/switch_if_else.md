@@ -1,13 +1,13 @@
 ---
 draft: false
-title: 'Dart: условные операторы и оператор выбора'
+title: 'Switch и if - условные операторы и оператор выбора'
 subtitle: 'Использование условных операторов и оператора выбора в Dart'
 description: 'Работа с условными операторами if, else и switch в Dart: их использование для управления потоком выполнения и принятия решений в коде.'
 date: '22/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: [логика, управление потоком]
 weight: 970
 slug: conditional-and-switch-operators

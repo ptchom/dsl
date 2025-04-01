@@ -1,13 +1,13 @@
 ---
 draft: false
-title: "Break и continue в Dart"
+title: "Break и continue"
 subtitle: "Управление выполнением циклов в Dart"
 description: "Break и continue в Dart: как управлять выполнением циклов, прерывать или пропускать итерации. Разбираем синтаксис, особенности и реальные примеры."
 date: "22/02/2025"
 author: "andron13"
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: [циклы, break, continue]
 weight: 940
 slug: break_continue

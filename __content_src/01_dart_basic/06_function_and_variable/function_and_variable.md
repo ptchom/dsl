@@ -1,14 +1,14 @@
 ---
 draft: false
-title: 'Dart: функции и переменные'
-subtitle: 'Работа с переменными и функциями в языке Dart'
+title: 'Функции и переменные'
+subtitle: 'Работа с переменными и функциями'
 description: 'Создание переменных и работа с функциями в Dart: ключевые слова, типы данных, параметры и основы определения функций для эффективного программирования.'
 date: '14/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
-tags: [числа]
+contentType: "lesson"
+tags: [переменные, функции]
 weight: 975
 slug: functions-and-variables
 images: functions-and-variables.png

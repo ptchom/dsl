@@ -1,16 +1,16 @@
 ---
 draft: false
-title: 'Системы счисления в Dart'
+title: 'Системы счисления'
 subtitle: 'Работа с бинарными, десятичными, шестнадцатеричными и другими форматами'
 description: 'Системы счисления в Dart: как преобразовывать, обрабатывать и использовать бинарные, десятичные, шестнадцатеричные и другие форматы. Простые примеры и полезные приёмы.'
 date: '24/03/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: [системы счисления, бинарные числа, десятичные числа, шестнадцатеричные числа]
 weight: 930
-slug: number-systems-dart
+slug: number-systems
 images: number-systems-dart.png
 ---
 

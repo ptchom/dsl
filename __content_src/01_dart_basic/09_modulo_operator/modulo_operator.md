@@ -1,14 +1,14 @@
 ---
 draft: false
-title: 'Dart: оператор modulo (%)'
+title: 'Оператор modulo (%)'
 subtitle: 'Остаток от деления в Dart'
 description: 'Оператор modulo (%) в Dart: применение для вычисления остатка от деления, особенности работы с целыми и вещественными числами, а также примеры использования в различных сценариях.'
 date: '22/02/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
-tags: [арифметика, операторы]
+contentType: "lesson"
+tags: [арифметика, операторы, modulo]
 weight: 960
 slug: modulo-operator
 images: modulo-operator.png

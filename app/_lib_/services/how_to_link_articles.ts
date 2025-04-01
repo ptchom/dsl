@@ -1,10 +1,9 @@
-/**
- * Generates the URL for a post or advertisement.
- * @param slug - The slug of the post
- * @param category - The category of the post (реклама, статьи, рецепты)
- * @returns A string containing the URL for the given post
- */
-export function getPostUrl(slug: string, category: string): string {
+export function getPostUrl(
+  slug: string,
+  category: string,
+  level: string,
+  contentType: string,
+): string {
   // If the post is an advertisement, return its slug directly
   if (category === "реклама") {
     return slug;
@@ -27,5 +26,14 @@ export function getPostUrl(slug: string, category: string): string {
   };
 
   const basePath = categoryPaths[category || ""] || "/content/";
+  /*example frontmate:
+  level: "basic"
+contentType: "lesson"*/
+
+  // if contentType = lesson build path : `${basePath}${level}${slug}`
+  if (contentType === "lesson") {
+    return `${basePath}${level}/${slug}`;
+  }
+
   return `${basePath}${slug}`;
 }

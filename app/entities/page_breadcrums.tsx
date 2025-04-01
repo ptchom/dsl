@@ -2,12 +2,7 @@ import { ChevronRightIcon, HomeIcon } from "@heroicons/react/24/solid";
 import Link from "next/link";
 import { FC } from "react";
 
-interface Post {
-  title: string;
-  category?: string;
-  subtitle?: string;
-  path?: string;
-}
+import { Post } from "@/app/_lib_/types";
 
 interface PageBreadcrumbsProps {
   post: Post;
@@ -48,6 +43,25 @@ export const PageBreadcrumbs: FC<PageBreadcrumbsProps> = ({
                 className="transition-colors hover:text-neutral-800 dark:hover:text-neutral-100"
               >
                 {normalizeCategory(post.category)}
+              </Link>
+            </li>
+          </>
+        )}
+
+        {/* Category level */}
+
+        {post.level && post.category && (
+          <>
+            <li>
+              <ChevronRightIcon className="h-4 w-4 text-neutral-400 dark:text-neutral-500" />
+            </li>
+            <li className="flex items-center">
+              <Link
+                href={`/${post.category.toLowerCase()}/${post.level.toLowerCase()}`}
+                title={`Все статьи в разделе ${normalizeCategory(post.category + " " + post.level)}`}
+                className="transition-colors hover:text-neutral-800 dark:hover:text-neutral-100"
+              >
+                {normalizeCategory(post.category + " " + post.level)}
               </Link>
             </li>
           </>

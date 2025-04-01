@@ -1,16 +1,16 @@
 ---
 draft: false
-title: 'HelloWorld.dart — первая программа на Dart'
+title: 'HelloWorld.dart — первая программа'
 subtitle: 'Как начать программировать на Dart: первая программа'
 description: 'Разбираемся, как написать первую программу на языке Dart. Пример с Hello World: объясним структуру кода и базовые символы, которые важно знать для начала работы с этим языком программирования.'
 date: '27/03/2025'
 author: 'andron13'
 category: "dart"
 level: "basic"
-nodetype: "article"
+contentType: "lesson"
 tags: [helloworld]
 weight: 999
-slug: hello-world-dart
+slug: hello-world
 images: hello-world-dart.png
 ---
 

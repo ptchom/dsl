@@ -7,7 +7,7 @@ date: '23/03/2025'
 author: 'andron13'
 category: "dart"
 level: "intermediate"
-nodetype: "article"
+contentType: "lesson"
 tags: [dart, oop, objects, class]
 weight: 98
 slug: dart-objects-intro

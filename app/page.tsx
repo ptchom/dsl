@@ -1,4 +1,3 @@
-"use client";
 import {
   BeakerIcon,
   CogIcon,
@@ -7,6 +6,7 @@ import {
   ExclamationTriangleIcon,
   InformationCircleIcon,
 } from "@heroicons/react/24/solid";
+import { Metadata } from "next";
 import Link from "next/link";
 
 import { PageHeader } from "@/app/entities/page_header";
@@ -19,10 +19,7 @@ export default function Home() {
       <PageHeader icon={BookOpenIcon} iconColor="text-emerald-400">
         Уроки программирования онлайн: от новичка до профи
       </PageHeader>
-      <article
-        // bg-white dark:bg-[#191919] text-[#37352f] dark:text-[#ffffffcf]
-        className="my-1 block bg-white p-6 text-gray-800 dark:bg-gray-900 dark:text-gray-200"
-      >
+      <article className="my-1 block bg-white p-6 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
         <div>
           <h3 className="mb-3 flex items-center gap-3 text-xl font-semibold">
             <BeakerIcon className="h-6 w-6 text-indigo-600" />
@@ -77,8 +74,8 @@ export default function Home() {
         <p className="mb-2 flex flex-row px-2">
           <ExclamationTriangleIcon className="mx-2 h-6 w-6 text-orange-400" />
           Сайт находится в стадии разработки и некоторые вещи пока не работают
-          или работают не так, как надо. Один из примеров —
-          тёмная/светлая/системная темы.
+          или работают не так, как надо. Один из примеров — возможные недостатки
+          с тёмно-светло-системной темой.
         </p>
         <p className="my-2 flex max-w-fit flex-row rounded-xl border border-gray-200 p-2 text-sm">
           <InformationCircleIcon className="mx-2 h-6 w-6 text-blue-500" />
@@ -100,3 +97,23 @@ export default function Home() {
     </PageSection>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Бесплатные компьютерные курсы на DSL.BY",
+  description:
+    "Онлайн-курсы по программированию, веб-разработке, дизайну и IT. Обучение для всех! - DSL.BY - Digital Smart Learning",
+  openGraph: {
+    images: ["/some-specific-page-image.jpg"],
+  },
+  keywords: [
+    "бесплатные курсы",
+    "онлайн-обучение",
+    "программирование",
+    "веб-разработка",
+    "дизайн",
+    "IT-образование",
+  ],
+  authors: [{ name: "DSL.BY - Команда Digital Smart Learning" }],
+  creator: "Andrej Podlubnyj",
+  publisher: "DSL.BY - Digital Smart Learning",
+};
