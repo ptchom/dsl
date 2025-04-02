@@ -10,13 +10,13 @@ import {
   getPostWithNavigation,
   getPublishedPosts,
 } from "@/app/_lib_/services/posts";
-import { NextPrevPageSection } from "@/app/entities/next_prev_page_section";
-import { PageBreadcrumbs } from "@/app/entities/page_breadcrums";
-import { PageHeader } from "@/app/entities/page_header";
-import { PageSection } from "@/app/entities/page_section";
-import { PostTechnicalBlock } from "@/app/entities/post_technical_block";
-import { ProseContainer } from "@/app/entities/prose_container";
-import { PostSkeleton } from "@/app/entities/skeletons/post_skeleton";
+import { NextPrevPageSection } from "@/app/components/entities/next_prev_page_section";
+import { PageBreadcrumbs } from "@/app/components/entities/page_breadcrums";
+import { PageHeader } from "@/app/components/entities/page_header";
+import { PageSection } from "@/app/components/entities/page_section";
+import { PostTechnicalBlock } from "@/app/components/entities/post_technical_block";
+import { ProseContainer } from "@/app/components/entities/prose_container";
+import { PostSkeleton } from "@/app/components/entities/skeletons/post_skeleton";
 
 export default async function PostDetailsPage({
   params,

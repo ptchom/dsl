@@ -22,7 +22,7 @@ export const PageBreadcrumbs: FC<PageBreadcrumbsProps> = ({
         {/* Home link */}
         <li className="flex items-center">
           <Link
-            href="/"
+            href="/public"
             title="Главная"
             className="flex items-baseline transition-colors hover:text-neutral-800 dark:hover:text-neutral-100"
           >

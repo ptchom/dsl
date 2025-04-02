@@ -4,10 +4,10 @@ import { Metadata } from "next";
 
 import { getPublishedPosts } from "@/app/_lib_/services";
 import { ContentType, Level } from "@/app/_lib_/types";
+import { AnnounceCard } from "@/app/components/entities/announce/announce-card";
+import { PageHeader } from "@/app/components/entities/page_header";
+import { PageSection } from "@/app/components/entities/page_section";
 import { NavDart } from "@/app/dart/navigation/nav-dart";
-import { AnnounceCard } from "@/app/entities/announce/announce-card";
-import { PageHeader } from "@/app/entities/page_header";
-import { PageSection } from "@/app/entities/page_section";
 
 export default async function Page() {
   const posts = await getPublishedPosts();

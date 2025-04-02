@@ -1,5 +1,8 @@
 import { UserIcon, CalendarIcon, TagIcon } from "@heroicons/react/24/solid";
+import Link from "next/link";
 import { FC } from "react";
+
+import { twMerge } from "tailwind-merge";
 
 import { formatCompactDate } from "@/app/_lib_/services";
 import { Post } from "@/app/_lib_/types/type";
@@ -36,12 +39,18 @@ export const PostTechnicalBlock: FC<PostTechnicalBlockProps> = ({
           <TagIcon className="h-5 w-5 text-neutral-500 dark:text-neutral-400" />
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag, index) => (
-              <span
+              <Link
                 key={index}
-                className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200"
+                className={twMerge(
+                  "rounded-full px-3 py-1 text-xs font-medium",
+                  "dark:bg-neutral-700 dark:text-neutral-200 hover:dark:bg-neutral-500",
+                  "bg-neutral-100 text-neutral-700 hover:bg-neutral-300",
+                )}
+                href={`/tags/${tag}`}
+                title={`Все статьи под тегом - ${tag}`}
               >
                 {tag}
-              </span>
+              </Link>
             ))}
           </div>
         </div>

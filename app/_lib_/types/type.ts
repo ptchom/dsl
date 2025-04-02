@@ -20,6 +20,7 @@ export type Post = FrontMatterData & {
   content: string;
   announce?: string;
   path: string;
+  // date: string | Date;
 };
 
 export type TagElement = {

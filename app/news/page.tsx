@@ -1,7 +1,7 @@
 import { NewspaperIcon } from "@heroicons/react/24/solid";
 
-import { PageHeader } from "@/app/entities/page_header";
-import { PageSection } from "@/app/entities/page_section";
+import { PageHeader } from "@/app/components/entities/page_header";
+import { PageSection } from "@/app/components/entities/page_section";
 
 export default function NewsPage() {
   return (

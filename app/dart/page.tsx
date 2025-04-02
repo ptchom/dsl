@@ -4,10 +4,9 @@ import Link from "next/link";
 
 import { getPublishedPosts } from "@/app/_lib_/services";
 import { ContentType, Level } from "@/app/_lib_/types";
-import { AnnounceCard } from "@/app/entities/announce/announce-card";
-import { Teaser } from "@/app/entities/announce/teaser-card";
-import { PageHeader } from "@/app/entities/page_header";
-import { PageSection } from "@/app/entities/page_section";
+import { Teaser } from "@/app/components/entities/announce/teaser-card";
+import { PageHeader } from "@/app/components/entities/page_header";
+import { PageSection } from "@/app/components/entities/page_section";
 
 export default async function Page() {
   const posts = await getPublishedPosts();

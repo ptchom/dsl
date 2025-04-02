@@ -2,8 +2,8 @@ import { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import { ReactNode } from "react";
 
-import { Footer } from "@/app/entities/footer";
-import { Navbar } from "@/app/features/navbar/nav_bar";
+import { Footer } from "@/app/components/entities/footer";
+import { Navbar } from "@/app/components/features/navbar/nav_bar";
 
 import "./globals.css";
 import ThemeProvider from "./_lib_/theme/theme-provider";

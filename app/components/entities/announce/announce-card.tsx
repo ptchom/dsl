@@ -3,7 +3,7 @@ import { FC } from "react";
 
 import { formatCompactDate } from "@/app/_lib_/services";
 import { Category, Post } from "@/app/_lib_/types";
-import { CategoryIcon } from "@/app/features/category_icon";
+import { CategoryIcon } from "@/app/components/features/category_icon";
 
 interface AnnounceCardProps {
   post: Post;
