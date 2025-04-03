@@ -11,11 +11,10 @@ contentType: "lesson"
 tags: [helloworld]
 weight: 999
 slug: hello-world
-images: hello-world-dart.png
+images: hello-world.webp
 ---
 
 ### Что такое Dart и для чего он нужен
-
 
 Dart — современный язык программирования, разработанный Google, который особенно популярен благодаря фреймворку Flutter для создания кросс-платформенных мобильных приложений. Dart позволяет писать код, который одинаково хорошо работает как на Android, так и на iOS устройствах.
 
@@ -56,6 +55,8 @@ Dart SDK version: 3.2.0
 - **DartPad** — онлайн-редактор для быстрого старта без установки
 
 ### Создаём первую программу "Hello, World!"
+
+![hello world](hello-world.webp)
 
 **Шаг 1: Создайте новый файл**
 
@@ -125,6 +126,8 @@ Hello, World!
 
 **Тренировка печати:**
 
+![hello world puzzle](hello-world-puzzle.webp)
+
 ```
 () {} [] ^^ || && %% __ -- ++ ** // \\ '' ~~ ;; :: ,, .. <> == !=
 ```
@@ -183,9 +186,14 @@ void main() {
 * `\\` — обратный слеш.
 
 
+Вот более подробное пояснение ссылок:
+
 ### Дополнительные ссылки
 
-- [dartpad.dev](https://dartpad.dev/)
-- [Android Studio](https://developer.android.com/studio)
-- [IntelliJ IDEA](https://www.jetbrains.com/idea/)
-- [Visual Studio Code](https://code.visualstudio.com/)
+- [dartpad.dev](https://dartpad.dev/) - Бесплатный онлайн-редактор для экспериментов с языком Dart и Flutter без установки. Идеально подходит для быстрого тестирования кода и обучения.
+
+- [Android Studio](https://developer.android.com/studio) - Официальная интегрированная среда разработки (IDE) от Google для Android-разработки с полной поддержкой Flutter. Включает эмулятор Android и широкий набор инструментов для разработки мобильных приложений.
+
+- [IntelliJ IDEA](https://www.jetbrains.com/idea/) - Мощная IDE от JetBrains с отличной поддержкой Flutter и Dart. Доступна в бесплатной (Community) и платной (Ultimate) версиях с расширенным функционалом. Самый популярный редактор Java-разработчиков.
+
+- [Visual Studio Code](https://code.visualstudio.com/) - Легковесный, но функциональный редактор кода от Microsoft с отличной поддержкой Flutter через расширения. Бесплатный и кроссплатформенный, популярен благодаря гибкости и производительности. Больше 50% всех разработчиков пользуются VSC.

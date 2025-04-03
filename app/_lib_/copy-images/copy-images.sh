@@ -22,25 +22,41 @@ copy_article_images() {
             continue
         fi
 
-        # Создаем директорию для изображений
-        target_images_dir="$public_images_dir/$slug"
-        mkdir -p "$target_images_dir"
+        # Переменная для отслеживания наличия изображений
+        has_images=false
 
-        # Копируем изображения
+        # Проверяем наличие изображений перед созданием директории
         for ext in "${image_extensions[@]}"; do
-            find "$article_dir" -maxdepth 1 -type f -name "*$ext" | while read -r image; do
-                filename=$(basename "$image")
-                target_path="$target_images_dir/$filename"
-
-                # Копируем только если файл не существует
-                if [ ! -f "$target_path" ]; then
-                    cp "$image" "$target_path"
-                    echo "Copied: $filename to $target_path"
-                else
-                    echo "Skipped: $filename already exists"
-                fi
-            done
+            if find "$article_dir" -maxdepth 1 -type f -name "*$ext" | grep -q .; then
+                has_images=true
+                break
+            fi
         done
+
+        # Создаем директорию для изображений только если есть изображения
+        if [ "$has_images" = true ]; then
+            target_images_dir="$public_images_dir/$slug"
+            mkdir -p "$target_images_dir"
+            echo "Created directory: $target_images_dir"
+
+            # Копируем изображения
+            for ext in "${image_extensions[@]}"; do
+                find "$article_dir" -maxdepth 1 -type f -name "*$ext" | while read -r image; do
+                    filename=$(basename "$image")
+                    target_path="$target_images_dir/$filename"
+
+                    # Копируем только если файл не существует
+                    if [ ! -f "$target_path" ]; then
+                        cp "$image" "$target_path"
+                        echo "Copied: $filename to $target_path"
+                    else
+                        echo "Skipped: $filename already exists"
+                    fi
+                done
+            done
+        else
+            echo "No images found for $slug, skipping directory creation"
+        fi
     done
 }
 

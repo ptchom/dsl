@@ -34,10 +34,9 @@ export default async function TagPage({
             return (
               <li
                 key={slug}
-                className="rounded-lg border p-4 shadow-sm transition-all hover:shadow-lg"
+                className="rounded-lg border bg-white p-4 shadow-sm transition-all hover:shadow-lg dark:bg-gray-800"
               >
                 <h2 className="text-2xl font-semibold">
-                  {/* Используем Link из next.js */}
                   <Link
                     href={post.path}
                     className="font-semibold hover:text-red-500 hover:underline"
@@ -45,12 +44,24 @@ export default async function TagPage({
                     {post.title}
                   </Link>
                 </h2>
-                <p className="text-gray-600">{post.announce}</p>
+                <p className="text-gray-600 dark:text-gray-300">
+                  {post.announce}
+                </p>
               </li>
             );
           })}
         </ul>
       )}
+
+      {/* Кнопка-ссылка ко всем тегам */}
+      <div className="mt-8">
+        <Link
+          href="/tags"
+          className="inline-block rounded-2xl bg-emerald-500 px-4 py-2 font-semibold text-white shadow-md transition hover:bg-emerald-600"
+        >
+          Смотреть все теги
+        </Link>
+      </div>
     </div>
   );
 }

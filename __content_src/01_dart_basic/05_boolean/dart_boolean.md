@@ -11,12 +11,14 @@ contentType: "lesson"
 tags: ['Boolean', 'Logic']
 weight: 980
 slug: 'boolean'
-images: []
+images: true-false.webp
 ---
 
 ### Что такое булевые данные в Dart?
 
 В языке программирования Dart булевый тип (`bool`) представляет собой два возможных значения: `true` (истина) и `false` (ложь). Булевые переменные используются в логических выражениях, условиях и операциях сравнения.
+
+![True - false](true-false.webp)
 
 ```dart
 void main() {
@@ -41,6 +43,8 @@ void main() {
 ```
 
 Также можно использовать выражения, которые возвращают булевый результат:
+
+![boolean scales](boolean-scales.webp)
 
 ```dart
 void main() {

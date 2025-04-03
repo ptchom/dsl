@@ -11,7 +11,7 @@ contentType: "lesson"
 tags: [тернарный оператор, операторы, условия, синтаксический сахар]
 weight: 955
 slug: ternary-operator
-images: ternary-operator.png
+images: ternary-operator-case.webp
 ---
 
 Тернарный оператор — это удобный способ записи условных выражений в одну строку. Он позволяет сделать код более лаконичным и читаемым.
@@ -21,6 +21,8 @@ images: ternary-operator.png
 ```
 condition ? expressionIfTrue : expressionIfFalse;
 ```
+
+![Тернарный оператор в Dart](ternary-operator-case.webp)
 
 ### Пример использования
 

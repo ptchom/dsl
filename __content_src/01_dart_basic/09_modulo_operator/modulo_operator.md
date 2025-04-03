@@ -11,7 +11,7 @@ contentType: "lesson"
 tags: [арифметика, операторы, modulo]
 weight: 960
 slug: modulo-operator
-images: modulo-operator.png
+images: i-know-modulo.webp
 ---
 
 **Modulo — оператор остатка от деления в Dart**
@@ -36,6 +36,8 @@ void main() {
 85 mod 7 = 1
 85 / 7 = 12.142857142857142
 ```
+
+![Оператор modulo в Dart](i-know-modulo.webp)
 
 Как видно, `x % y` возвращает остаток от деления, а `/` выполняет обычное деление и возвращает вещественное число.
 

@@ -1,28 +1,37 @@
 import Link from "next/link";
 
+import { twMerge } from "tailwind-merge";
+
 import { getTags } from "@/app/_lib_/services";
 
 export default async function Tags() {
   const tags = await getTags();
 
   return (
-    <div className="container mx-auto px-4">
+    <div className="mx-auto max-w-4xl">
       <h2 className="mb-8 text-4xl font-bold text-yellow-500 dark:text-yellow-400">
-        Разделы и теги сайта{" "}
+        Разделы и теги сайта
       </h2>
-      <div className="flex flex-wrap gap-4">
+      <div
+        className={twMerge(
+          "bg-white dark:bg-gray-900",
+          "flex flex-wrap gap-3 rounded-xl p-6 shadow-md dark:shadow-lg",
+        )}
+      >
         {tags.map((tag) => (
-          <div
+          <Link
             key={tag.tag}
-            className="flex items-center justify-center rounded-full bg-blue-100 px-6 py-3 text-lg text-blue-800 transition hover:bg-blue-200 dark:bg-blue-700 dark:text-blue-100 hover:dark:bg-blue-600"
+            href={`/tags/${tag.tag}`}
+            className={twMerge(
+              "rounded-full px-4 py-2 text-base font-medium transition hover:scale-105",
+              "bg-blue-100 text-blue-800 hover:bg-blue-200 dark:bg-blue-800 dark:text-blue-100 dark:hover:bg-blue-700",
+            )}
+            style={{
+              transform: `rotate(${(Math.random() - 0.5) * 2}deg)`,
+            }}
           >
-            <Link
-              href={`/tags/${tag.tag}`}
-              className="font-semibold hover:text-blue-500 hover:underline dark:hover:text-blue-400"
-            >
-              {tag.tag}
-            </Link>
-          </div>
+            {tag.tag}
+          </Link>
         ))}
       </div>
     </div>

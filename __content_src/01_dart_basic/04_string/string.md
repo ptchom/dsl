@@ -11,7 +11,7 @@ contentType: "lesson"
 tags: ['String']
 weight: 985
 slug: 'string'
-images: []
+images: hello.webp
 ---
 
 ### Что такое строки в Dart?
@@ -24,6 +24,8 @@ void main() {
   print(message);
 }
 ```
+
+![hello](hello.webp)
 
 ### Создание строк
 
@@ -142,6 +144,7 @@ void main() {
 
 Однако если строка объявлена с помощью одинарных или двойных кавычек, экранирование не требуется.
 
+![string replace](string-replace.webp)
 
 ### Домашнее задание по программированию на строках в Dart
 

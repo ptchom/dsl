@@ -237,4 +237,10 @@ void main() {
 
 8. **Лифт**
 	 Как бы вы написали программу управления лифтом?
-   ![elevator](elevator-panel-buttons.jpg)
+	 ![elevator](elevator-panel-buttons.jpg)
+
+### Дополнительные материалы
+
+1. [Is "else if" faster than "switch() case"?](https://stackoverflow.com/questions/767821/is-else-if-faster-than-switch-case)
+2. [Why switch is better than if-else](https://dev.to/mortoray/why-switch-is-better-than-if-else-9cj)
+

@@ -2,6 +2,8 @@ import { BookOpenIcon } from "@heroicons/react/24/solid";
 import { Metadata } from "next";
 import Link from "next/link";
 
+import { twMerge } from "tailwind-merge";
+
 import { getPublishedPosts } from "@/app/_lib_/services";
 import { ContentType, Level } from "@/app/_lib_/types";
 import { Teaser } from "@/app/components/entities/announce/teaser-card";
@@ -50,7 +52,7 @@ export default async function Page() {
           разработки на Dart. Наглядные примеры и практические задания помогут
           набить базу.
         </p>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-4 md:flex-row">
             {basicPosts.slice(0, 3).map((post, index) => (
               <Teaser key={post.slug} {...post} />
@@ -61,7 +63,10 @@ export default async function Page() {
             {basicPosts.length > 3 && (
               <Link
                 href="/dart/basic"
-                className="text-emerald-500 hover:underline"
+                className={twMerge(
+                  "inline-block rounded-2xl px-4 py-2 font-semibold shadow-md transition",
+                  "bg-emerald-500 text-white hover:bg-emerald-600",
+                )}
               >
                 Больше базовых статей тут...
               </Link>
@@ -90,8 +95,11 @@ export default async function Page() {
             post.level === Level.Intermediate,
         ).length > 3 && (
           <Link
-            href="/dart/intermediate"
-            className="text-emerald-500 hover:underline"
+            href="/dart/basic"
+            className={twMerge(
+              "inline-block rounded-2xl px-4 py-2 font-semibold shadow-md transition",
+              "bg-emerald-500 text-white hover:bg-emerald-600",
+            )}
           >
             Больше продвинутых статей тут...
           </Link>
@@ -116,8 +124,11 @@ export default async function Page() {
             post.level === Level.Advanced,
         ).length > 3 && (
           <Link
-            href="/dart/advanced"
-            className="text-emerald-500 hover:underline"
+            href="/dart/basic"
+            className={twMerge(
+              "inline-block rounded-2xl px-4 py-2 font-semibold shadow-md transition",
+              "bg-emerald-500 text-white hover:bg-emerald-600",
+            )}
           >
             Больше продвинутых статей тут...
           </Link>
