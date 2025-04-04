@@ -61,8 +61,11 @@ copy_article_images() {
 }
 
 # Пути по умолчанию
-CONTENT_SRC_DIR="../../../__content_src"
-PUBLIC_IMAGES_DIR="../../../public/images"
+#CONTENT_SRC_DIR="../../../__content_src"
+#PUBLIC_IMAGES_DIR="../../../public/images"
+
+CONTENT_SRC_DIR="__content_src"
+PUBLIC_IMAGES_DIR="public/images"
 
 # Запуск функции
 copy_article_images "$CONTENT_SRC_DIR" "$PUBLIC_IMAGES_DIR"

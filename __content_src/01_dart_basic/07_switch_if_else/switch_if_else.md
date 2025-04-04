@@ -11,7 +11,7 @@ contentType: "lesson"
 tags: [логика, управление потоком]
 weight: 970
 slug: conditional-and-switch-operators
-images: conditional-and-switch-operators.png
+images: if-else-condition-image.jpg
 ---
 
 Эту картину я знаю с начальной школы. На этом примере мы и рассмотрим оператор выбора Switch и опции выбора Case

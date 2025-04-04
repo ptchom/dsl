@@ -124,6 +124,6 @@ export const metadata: Metadata = {
     description:
       "Изучи язык программирования Dart с нуля! Подробный курс с практическими примерами.",
     siteName: "DSL.BY - Digital Smart Learning",
-    images: ["/dart-course-image.jpg"],
+    images: ["/images/front-default.png"],
   },
 };

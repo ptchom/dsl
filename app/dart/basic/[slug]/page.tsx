@@ -109,7 +109,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.description || "Читайте интересные статьи на DSL.BY",
       siteName: "DSL.BY - Digital Smart Learning",
-      images: post.images ? [post.images[0]] : ["/default-article-image.jpg"],
+      images: post.images ? [post.images[0]] : "/images/front-default.png",
     },
   };
 }

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
 
@@ -19,11 +20,11 @@ export const AnnounceCard: FC<AnnounceCardProps> = ({ post, index }) => (
         : "bg-white dark:bg-gray-900"
     }`}
   >
-    {post.category && <CategoryIcon category={post.category as Category} />}
+    {/*{post.category && <CategoryIcon category={post.category as Category} />}*/}
+    {post.images && post.images[0] && (
+      <Image src={post.images[0]} alt={post.title} width="150" height="100" />
+    )}
     <div className="flex-1">
-      {/*<p> {post.slug}</p>*/}
-      {/*<p> {post.path}</p>*/}
-
       <h2 className="mb-2 text-xl font-semibold text-gray-800 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400">
         {index + 1}. {post.title}
       </h2>

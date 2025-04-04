@@ -7,7 +7,7 @@ export function processMarkdownImages(markdownText: string): string {
 
   // Проверяем наличие slug
   if (!metaData.slug) {
-    console.warn("No slug found for processing images");
+    // console.warn("No slug found for processing images");
     return markdownText;
   }
 

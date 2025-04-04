@@ -8,6 +8,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "copy-images": "sh app/_lib_/copy-images/copy-images.sh",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
@@ -47,7 +48,7 @@
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-prettier": "^5.2.6",
-    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "gray-matter": "^4.0.3",

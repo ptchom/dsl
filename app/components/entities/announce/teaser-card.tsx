@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
 
@@ -77,6 +78,7 @@ export const Teaser: FC<TeaserProps> = ({
   category,
   path,
   colorScheme = "default",
+  images,
 }) => {
   const { borderColor, hoverBorderColor, hoverBgColor, textColor } =
     colorSchemes[colorScheme];
@@ -87,6 +89,15 @@ export const Teaser: FC<TeaserProps> = ({
       className={`flex flex-1 flex-col justify-between gap-0.5 rounded-md border p-1 transition-all ${borderColor} ${hoverBorderColor} ${hoverBgColor}`}
     >
       <h2 className={`m-0 p-0 text-xl font-semibold ${textColor}`}>{title}</h2>
+      {images && images[0] && (
+        <Image
+          src={images[0]}
+          alt={title}
+          width="250"
+          height="100"
+          className="mx-auto max-w-fit rounded-2xl border border-amber-300 p-1"
+        />
+      )}
       <div className={`${textColor}`}>
         {description || "Learn something new today!"}
       </div>

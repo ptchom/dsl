@@ -11,12 +11,14 @@ contentType: "lesson"
 tags: [dart, oop, objects, class]
 weight: 98
 slug: dart-objects-intro
-images: dart-objects-intro.png
+images: oop-dino.webp
 ---
 
 # Основы объектов в Dart
 
 В программировании объект — это структура данных, которая объединяет в себе связанные данные (поля или свойства) и функциональность (методы). Dart, как и многие современные языки программирования, использует объектно-ориентированный подход.
+
+![ООП Динозавры](oop-dino.webp)
 
 ```dart
 void main() {
@@ -70,6 +72,8 @@ void main() {
 }
 ```
 
+![ООП Статья на сайте](oop-node.webp)
+
 ## Методы класса
 
 Добавим методы к нашему классу, чтобы он мог выполнять действия:
@@ -97,6 +101,8 @@ class Article {
   int get imageCount => images.length;
 }
 ```
+
+![ооп мороженное](oop-ice-cream.webp)
 
 ## Использование объектов
 
@@ -194,6 +200,7 @@ void main() {
 }
 ```
 
+![ООП авто](oop-car.webp)
 ## Пример реального использования
 
 Представим, что мы создаем систему блога:
@@ -249,6 +256,8 @@ void main() {
   print('- ${foodArticle.getSummary()} (${foodArticle.imageCount} изображений)');
 }
 ```
+
+![ооп музыкальные инструменты](oop-instrument.webp)
 
 ## Заключение
 
