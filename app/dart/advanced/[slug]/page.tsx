@@ -96,16 +96,16 @@ export async function generateMetadata({
       Boolean,
     ),
     creator: post.author || "Andrej Podlubnyj",
-    publisher: "DSL.BY - Digital Smart Learning",
+    publisher: "DSL.BY",
     icons: {
       icon: "/favicon.ico",
       apple: "/apple-icon.png",
     },
     openGraph: {
       type: "article",
-      title: post.title,
+      title: `${post.title} | раздел Dart`,
       description: post.description || "Читайте интересные статьи на DSL.BY",
-      siteName: "DSL.BY - Digital Smart Learning",
+      siteName: "DSL.BY",
       images: post.images ? [post.images[0]] : ["/default-article-image.jpg"],
     },
   };

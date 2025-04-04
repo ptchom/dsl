@@ -101,7 +101,7 @@ export default function Home() {
 export const metadata: Metadata = {
   title: "Бесплатные компьютерные курсы на DSL.BY",
   description:
-    "Онлайн-курсы по программированию, веб-разработке, дизайну и IT. Обучение для всех! - DSL.BY - Digital Smart Learning",
+    "Онлайн-курсы по программированию, веб-разработке, дизайну и IT. Обучение для всех! - DSL.BY",
   openGraph: {
     images: ["/images/front-default.png"],
   },
@@ -115,5 +115,5 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "DSL.BY - Команда Digital Smart Learning" }],
   creator: "Andrej Podlubnyj",
-  publisher: "DSL.BY - Digital Smart Learning",
+  publisher: "DSL.BY",
 };

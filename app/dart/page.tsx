@@ -141,7 +141,7 @@ export default async function Page() {
 export const metadata: Metadata = {
   title: "Dart - курс по языку программирования на DSL.BY",
   description:
-    "Изучи язык программирования Dart с нуля! Подробный курс с практическими примерами. - DSL.BY - Digital Smart Learning",
+    "Изучи язык программирования Dart с нуля! Подробный курс с практическими примерами. - DSL.BY",
   keywords: [
     "бесплатные курсы",
     "онлайн-обучение",
@@ -151,9 +151,9 @@ export const metadata: Metadata = {
     "мобильная разработка",
     "IT-образование",
   ],
-  authors: [{ name: "DSL.BY - Команда Digital Smart Learning" }],
+  authors: [{ name: "DSL.BY" }],
   creator: "Andrej Podlubnyj",
-  publisher: "DSL.BY - Digital Smart Learning",
+  publisher: "DSL.BY",
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-icon.png",
@@ -163,7 +163,7 @@ export const metadata: Metadata = {
     title: "Dart - курс по языку программирования на DSL.BY",
     description:
       "Изучи язык программирования Dart с нуля! Подробный курс с практическими примерами.",
-    siteName: "DSL.BY - Digital Smart Learning",
+    siteName: "Компьютерные курсы",
     images: ["/images/front-default.png"],
   },
 };
