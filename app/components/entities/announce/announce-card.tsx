@@ -37,7 +37,7 @@ export const AnnounceCard: FC<AnnounceCardProps> = ({ post, index }) => (
         height="150"
         // fill={true}
         // sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        className="m-1 w-300 max-w-fit border border-amber-300 p-1 md:w-100"
+        className="m-1 border border-amber-300 p-1"
         placeholder="empty"
       />
     )}
