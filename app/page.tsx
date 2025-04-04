@@ -99,7 +99,6 @@ export default function Home() {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dsl.by"),
   title: "Бесплатные компьютерные курсы на DSL.BY",
   description:
     "Онлайн-курсы по программированию, веб-разработке, дизайну и IT. Обучение для всех! - DSL.BY - Digital Smart Learning",

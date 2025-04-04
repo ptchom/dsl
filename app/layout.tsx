@@ -70,6 +70,7 @@ export default function RootLayout({
 
 // Metadata configuration
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dsl.by"),
   title: {
     template: "%s | онлайн",
     default: "Бесплатные компьютерные курсы | Обучение для всех",
@@ -95,5 +96,6 @@ export const metadata: Metadata = {
     description:
       "Образовательная платформа с бесплатными курсами по программированию, дизайну и IT. Учись бесплатно и развивай свои навыки!",
     siteName: "Компьютерные курсы",
+    images: ["/images/front-default.png"],
   },
 };

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
 
+import { twMerge } from "tailwind-merge";
+
 import { formatCompactDate } from "@/app/_lib_/services";
 import { Category, Post } from "@/app/_lib_/types";
 import { CategoryIcon } from "@/app/components/features/category_icon";
@@ -14,15 +16,30 @@ interface AnnounceCardProps {
 export const AnnounceCard: FC<AnnounceCardProps> = ({ post, index }) => (
   <Link
     href={post.path}
-    className={`flex transform items-center justify-between gap-8 rounded-lg border border-gray-200 p-3 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-blue-300 hover:bg-blue-100 hover:shadow-lg dark:border-gray-700 dark:hover:border-blue-500 dark:hover:bg-blue-900/30 ${
-      index % 2 === 0
-        ? "bg-gray-100 dark:bg-gray-800"
-        : "bg-white dark:bg-gray-900"
-    }`}
+    className={twMerge(
+      "transform items-center justify-between gap-8 rounded-lg border p-3 hover:shadow-lg",
+      "border-gray-200 hover:border-blue-300 hover:bg-blue-100 dark:border-gray-700 dark:hover:border-blue-500 dark:hover:bg-blue-900/30",
+      "transition-all duration-300 ease-in-out hover:-translate-y-1",
+      "flex flex-col sm:flex-row",
+      ` ${
+        index % 2 === 0
+          ? "bg-gray-100 dark:bg-gray-800"
+          : "bg-white dark:bg-gray-900"
+      }`,
+    )}
   >
     {/*{post.category && <CategoryIcon category={post.category as Category} />}*/}
     {post.images && post.images[0] && (
-      <Image src={post.images[0]} alt={post.title} width="150" height="100" />
+      <Image
+        src={post.images[0]}
+        alt={post.title}
+        width="150"
+        height="150"
+        // fill={true}
+        // sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        className="m-1 w-300 max-w-fit border border-amber-300 p-1 md:w-100"
+        placeholder="empty"
+      />
     )}
     <div className="flex-1">
       <h2 className="mb-2 text-xl font-semibold text-gray-800 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400">
