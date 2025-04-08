@@ -9,8 +9,8 @@ import {
 import { Metadata } from "next";
 import Link from "next/link";
 
-import { PageHeader } from "@/app/components/entities/page_header";
-import { PageSection } from "@/app/components/entities/page_section";
+import { PageHeader } from "@/app/components/entities/page-header";
+import { PageSection } from "@/app/components/entities/page-section";
 
 export default function Home() {
   const TAGS = ["open source", "бесплатно", "онлайн обучение", "войти в IT"];

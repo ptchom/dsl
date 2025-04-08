@@ -1,7 +1,7 @@
 import { EnvelopeIcon } from "@heroicons/react/24/solid";
 
-import { PageHeader } from "@/app/components/entities/page_header";
-import { PageSection } from "@/app/components/entities/page_section";
+import { PageHeader } from "@/app/components/entities/page-header";
+import { PageSection } from "@/app/components/entities/page-section";
 
 export default function ContactPage() {
   return (

@@ -7,8 +7,8 @@ import { twMerge } from "tailwind-merge";
 import { getPublishedPosts } from "@/app/_lib_/services";
 import { ContentType, Level } from "@/app/_lib_/types";
 import { Teaser } from "@/app/components/entities/announce/teaser-card";
-import { PageHeader } from "@/app/components/entities/page_header";
-import { PageSection } from "@/app/components/entities/page_section";
+import { PageHeader } from "@/app/components/entities/page-header";
+import { PageSection } from "@/app/components/entities/page-section";
 
 export default async function FlutterPage() {
   const posts = await getPublishedPosts();

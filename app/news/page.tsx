@@ -4,8 +4,8 @@ import { Metadata } from "next";
 import { getPublishedPosts } from "@/app/_lib_/services";
 import { ContentType } from "@/app/_lib_/types";
 import { Teaser } from "@/app/components/entities/announce/teaser-card";
-import { PageHeader } from "@/app/components/entities/page_header";
-import { PageSection } from "@/app/components/entities/page_section";
+import { PageHeader } from "@/app/components/entities/page-header";
+import { PageSection } from "@/app/components/entities/page-section";
 
 export default async function NewsPage() {
   const posts = await getPublishedPosts();

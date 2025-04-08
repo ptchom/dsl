@@ -2,7 +2,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import { Suspense } from "react";
 
 import { getPublishedPosts } from "@/app/_lib_/services";
-import { PageHeader } from "@/app/components/entities/page_header";
+import { PageHeader } from "@/app/components/entities/page-header";
 import { SearchComponent } from "@/app/search/search-component";
 
 export default async function SearchPage() {

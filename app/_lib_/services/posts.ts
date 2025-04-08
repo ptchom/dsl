@@ -2,7 +2,7 @@ import fs from "fs/promises";
 
 import { CONTENT_DIRECTORY } from "@/app/_config_";
 import { getFilesRecursively } from "@/app/_lib_/services/file-utils";
-import { rowMDDataToJson } from "@/app/_lib_/services/mdToJson";
+import { rowMDDataToJson } from "@/app/_lib_/services/md-to-json";
 import { Post } from "@/app/_lib_/types";
 
 /**

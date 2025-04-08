@@ -17,5 +17,6 @@ export const googleTagManager: string = process.env
 export const googleAdsense: string =
   (process.env.NEXT_PUBLIC_GOOGLE_ADSENSE as string) || "test";
 
+export const googleAnalyticsDSL: string = "G-8FQ29RSTVE";
 // Год основания
 export const founderYear: number = 2010;

@@ -1,12 +1,15 @@
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import { ReactNode } from "react";
 
+import { googleAnalyticsDSL } from "@/app/_config_/config";
 import { Footer } from "@/app/components/entities/footer";
-import { Navbar } from "@/app/components/features/navbar/nav_bar";
+import { Navbar } from "@/app/components/features/navbar/nav-bar";
+
+import ThemeProvider from "./_lib_/theme/theme-provider";
 
 import "./globals.css";
-import ThemeProvider from "./_lib_/theme/theme-provider";
 
 // Configure Roboto font with optimized loading
 const roboto = Roboto({
@@ -64,6 +67,7 @@ export default function RootLayout({
         </ThemeProvider>
         {/* Accessibility skip link */}
       </body>
+      <GoogleAnalytics gaId={googleAnalyticsDSL} />
     </html>
   );
 }

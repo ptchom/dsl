@@ -5,8 +5,8 @@ import clsx from "clsx";
 import Link from "next/link";
 
 import ThemeToggle from "@/app/_lib_/theme/theme-toggle";
-import { MobileMenuButton } from "@/app/components/features/navbar/mobile_menu_button";
-import { NavLinks } from "@/app/components/features/navbar/nav_links";
+import { MobileMenuButton } from "@/app/components/features/navbar/mobile-menu-button";
+import { NavLinks } from "@/app/components/features/navbar/nav-links";
 
 import { useMenuToggle, useNavScroll, useTheme } from "./hooks";
 
