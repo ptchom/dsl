@@ -8,7 +8,7 @@ author: 'andron13'
 category: 'news'
 level: 'all'
 contentType: 'news'
-tags: [windows, microsoft, обновление, инсайдеры, технологии]
+tags: [windows, microsoft, обновление, инсайдеры, 'операционные системы']
 weight: 997
 slug: 'windows-11-qmr-start-menu-update'
 images: 'windows-11-qmr-update.webp'
