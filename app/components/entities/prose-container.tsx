@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { ReactNode } from "react";
+import { twMerge } from "tailwind-merge";
 
 interface ProseContainerProps {
   children: ReactNode;
@@ -16,11 +17,12 @@ export const ProseContainer = ({ children }: ProseContainerProps) => {
   const preClasses =
     "prose-pre:font-mono prose-pre:bg-gray-50 prose-pre:p-2 prose-pre:rounded-md prose-pre:shadow-md prose-pre:text-indigo-800 prose-pre:font-semibold  prose-pre:border prose-pre:border-gray-600 prose-pre:max-w-fit";
 
-  const darkModeClasses =
-    "bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-200";
+  // const darkModeClasses =
+  //   "text-gray-800 dark:bg-gray-900 dark:text-gray-200 dark:text-gray-50 dark:prose-h3:text-gray-100";
+  const newStyles = "article";
   return (
     <div
-      className={clsx(
+      className={twMerge(
         baseClasses,
         imageClasses,
         blockquoteClasses,
@@ -28,7 +30,8 @@ export const ProseContainer = ({ children }: ProseContainerProps) => {
         h3Classes,
         "prose-table",
         preClasses,
-        darkModeClasses,
+        // darkModeClasses,
+        newStyles,
       )}
     >
       {children}

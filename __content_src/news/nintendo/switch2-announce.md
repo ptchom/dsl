@@ -1,14 +1,14 @@
 ---
 draft: false
-title: 'Nintendo Switch 2 представлена официально: 4K, трассировка лучей и AI-технологии от NVIDIA'
-subtitle: 'Новая консоль Nintendo получила мощный процессор NVIDIA с трассировкой лучей и поддержкой DLSS'
-description: 'Nintendo официально анонсировала Switch 2 с графикой 4K, трассировкой лучей и AI-технологиями NVIDIA, включая поддержку DLSS и значительный прирост производительности.'
-date: '04/04/2025'
-author: 'andron13'
+title: "Nintendo Switch 2 представлена официально: 4K, трассировка лучей и AI-технологии от NVIDIA"
+subtitle: "Новая консоль Nintendo получила мощный процессор NVIDIA с трассировкой лучей и поддержкой DLSS"
+description: "Nintendo официально анонсировала Switch 2 с графикой 4K, трассировкой лучей и AI-технологиями NVIDIA, включая поддержку DLSS и значительный прирост производительности."
+date: "04/04/2025"
+author: "andron13"
 category: "news"
 level:
 contentType: "news"
-tags: [nintendo, switch2, gaming, NVIDIA]
+tags: [nintendo, switch, gaming, NVIDIA]
 weight: 999
 slug: nintendo-switch-2-announcement
 images: nintendo-switch-2-announcement.webp
@@ -38,4 +38,3 @@ Tensor-ядра активируют технологию DLSS, позволяю
 Nintendo и NVIDIA предлагают разработчикам продвинутые инструменты, оптимизированные API и улучшенные игровые движки, упрощая процесс создания и оптимизации игр для новой платформы.
 
 Nintendo Switch 2 обещает стать успешной платформой как для игроков, ценящих передовые технологии, так и для разработчиков, стремящихся воплощать свои идеи в жизнь с минимальными техническими ограничениями.
-

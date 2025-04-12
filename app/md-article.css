@@ -1,0 +1,50 @@
+.prose-wide {
+  max-width: 100ch;
+}
+
+.article {
+  @apply dark:text-white;
+}
+
+.article strong,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply dark:text-white;
+}
+.article a {
+  @apply underline underline-offset-2 transition-colors dark:text-blue-600;
+}
+
+.article a:hover {
+  @apply dark:text-blue-800;
+}
+
+.article a:focus {
+  @apply ring-2 outline-none dark:ring-blue-300;
+}
+
+.article.dark a {
+  @apply dark:text-blue-400;
+}
+
+.article.dark a:hover {
+  @apply dark:text-blue-300;
+}
+
+.article.dark a:focus {
+  @apply dark:ring-blue-500;
+}
+
+.article li code,
+.article p code,
+.article table code {
+  @apply dark:text-white;
+}
+
+.article table thead tr th {
+  @apply dark:text-white;
+}

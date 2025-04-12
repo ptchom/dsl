@@ -11,6 +11,7 @@ export type FrontMatterData = {
   contentType?: ContentType;
   level?: Level;
   tags?: string[];
+  specialName?: string;
   weight?: number;
   slug: string;
   images?: string | string[];

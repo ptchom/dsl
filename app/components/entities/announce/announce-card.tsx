@@ -5,8 +5,7 @@ import { FC } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { formatCompactDate } from "@/app/_lib_/services";
-import { Category, Post } from "@/app/_lib_/types";
-import { CategoryIcon } from "@/app/components/features/category-icon";
+import { Post } from "@/app/_lib_/types";
 
 interface AnnounceCardProps {
   post: Post;

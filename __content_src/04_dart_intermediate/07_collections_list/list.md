@@ -1,10 +1,10 @@
 ---
 draft: true
-title: 'List - работа с массивами в Dart'
-subtitle: 'Базовые операции и примеры использования'
-description: 'Подробное руководство по работе с массивами (List) в Dart: создание, методы, примеры кода и практические рекомендации для разработчиков'
-date: '23/03/2025'
-author: 'andron13'
+title: "List - работа с массивами в Dart"
+subtitle: "Базовые операции и примеры использования"
+description: "Подробное руководство по работе с массивами (List) в Dart: создание, методы, примеры кода и практические рекомендации для разработчиков"
+date: "23/03/2025"
+author: "andron13"
 category: "dart"
 level: "intermediate"
 nodetype: "article"
@@ -205,8 +205,6 @@ print(sum); // 15
 var product = numbers.fold(1, (p, e) => p * e);
 print(product); // 120
 ```
-
-
 
 ## Заключение
 

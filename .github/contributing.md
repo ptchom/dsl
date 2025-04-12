@@ -1,6 +1,7 @@
 # Contributing Guide
 
 ## How to Start
+
 1. **Fork** the repository.
 2. **Clone** your fork:
    ```sh
@@ -14,6 +15,7 @@
 5. **Push** to your fork and open a **Pull Request**.
 
 ## Guidelines
+
 - Follow the coding standards.
 - Write clear commit messages.
 - Add tests if needed.

@@ -65,6 +65,7 @@ export const rowMDDataToJson = async (src: string): Promise<Post | null> => {
       category,
       metaData.level,
       metaData.contentType,
+      metaData.specialName,
     );
     const images = metaData.images || [];
     return {

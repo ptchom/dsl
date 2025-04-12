@@ -1,10 +1,10 @@
 ---
 draft: true
-title: 'For Each Loop в Dart'
-subtitle: 'Элегантная работа с коллекциями'
-description: 'Подробное руководство по использованию цикла for each в Dart: синтаксис, примеры кода и практические рекомендации для эффективной обработки коллекций'
-date: '24/03/2025'
-author: 'andron13'
+title: "For Each Loop в Dart"
+subtitle: "Элегантная работа с коллекциями"
+description: "Подробное руководство по использованию цикла for each в Dart: синтаксис, примеры кода и практические рекомендации для эффективной обработки коллекций"
+date: "24/03/2025"
+author: "andron13"
 category: "dart"
 level: "intermediate"
 nodetype: "article"

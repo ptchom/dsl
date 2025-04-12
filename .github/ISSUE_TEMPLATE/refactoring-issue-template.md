@@ -1,9 +1,9 @@
 ---
 name: 🔄 Refactoring Issue
 about: Report an area of the code that requires refactoring.
-title: ''
+title: ""
 labels: refactor
-assignees: ''
+assignees: ""
 ---
 
 ## 📝 Describe the refactoring task

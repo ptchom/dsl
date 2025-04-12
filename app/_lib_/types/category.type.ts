@@ -3,6 +3,7 @@ export enum Category {
   JavaScript = "javascript",
   TypeScript = "typescript",
   Dart = "dart",
+  Next = "next",
   Flutter = "flutter",
   Java = "java",
   ProjectManagement = "project-management",

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./md-article.css";
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
@@ -34,11 +35,4 @@ body {
 
 .bg-gradient-custom {
   background: linear-gradient(to right, #6366f1, #a855f7, #ec4899);
-}
-
-.prose-wide {
-  max-width: 100ch;
-}
-
-@layer base {
 }

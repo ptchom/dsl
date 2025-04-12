@@ -1,9 +1,9 @@
 ---
 name: 🗃 Data Issue
 about: Create an issue to fix data problems
-title: ''
+title: ""
 labels: data issue
-assignees: ''
+assignees: ""
 ---
 
 ## ❗ What is Wrong

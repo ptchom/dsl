@@ -15,18 +15,18 @@ export default async function Page() {
     (post) => post.category?.toLowerCase() === "dart" && post.level === "basic",
   );
 
-  const intermediatePosts = posts.filter(
-    (post) =>
-      post.category?.toLowerCase() === "dart" &&
-      post.contentType === ContentType.Lesson &&
-      post.level === Level.Basic,
-  );
-  const advancedPosts = posts.filter(
-    (post) =>
-      post.category?.toLowerCase() === "dart" &&
-      post.contentType === ContentType.Lesson &&
-      post.level === Level.Intermediate,
-  );
+  // const intermediatePosts = posts.filter(
+  //   (post) =>
+  //     post.category?.toLowerCase() === "dart" &&
+  //     post.contentType === ContentType.Lesson &&
+  //     post.level === Level.Basic,
+  // );
+  // const advancedPosts = posts.filter(
+  //   (post) =>
+  //     post.category?.toLowerCase() === "dart" &&
+  //     post.contentType === ContentType.Lesson &&
+  //     post.level === Level.Intermediate,
+  // );
 
   return (
     <PageSection>

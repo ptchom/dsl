@@ -48,7 +48,9 @@ function postIsValid(post: Post): boolean {
  */
 export async function getPublishedPosts(): Promise<Post[]> {
   const allPosts = await getAllPosts();
-  return allPosts.filter((post) => !post.draft);
+  return allPosts
+    .filter((post) => !post.draft)
+    .sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0));
 }
 
 /**
@@ -73,18 +75,35 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 export async function getPostWithNavigation(slug: string) {
   try {
     const posts = await getPublishedPosts();
-    const currentIndex = posts.findIndex((post) => post.slug === slug);
 
-    if (currentIndex === -1) return null;
+    // 1. Найти текущий пост
+    const currentPost = posts.find((post) => post.slug === slug);
+    if (!currentPost) return null;
 
-    const post = posts[currentIndex];
-    const prevPost = currentIndex > 0 ? posts[currentIndex - 1] : null;
+    // 2. Фильтровать посты по принадлежности к той же группе
+    const sameGroupPosts = posts.filter(
+      (post) =>
+        post.category === currentPost.category &&
+        post.contentType === currentPost.contentType &&
+        post.level === currentPost.level &&
+        post.specialName === currentPost.specialName,
+    );
+
+    // 3. Найти индекс текущего поста в отсортированной группе
+    const index = sameGroupPosts.findIndex((post) => post.slug === slug);
+
+    // 4. Получить соседние посты
+    const prevPost = index > 0 ? sameGroupPosts[index - 1] : null;
     const nextPost =
-      currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
+      index < sameGroupPosts.length - 1 ? sameGroupPosts[index + 1] : null;
 
-    return { post, prevPost, nextPost };
+    return {
+      post: currentPost,
+      prevPost,
+      nextPost,
+    };
   } catch (error) {
-    console.error("Error getting post by slug:", slug, error);
+    console.error("Error getting post with navigation by slug:", slug, error);
     return null;
   }
 }
