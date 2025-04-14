@@ -25,6 +25,8 @@ images: markdown-to-ssg-guide.webp
 
 JAMstack — JavaScript, APIs und Markup. Сайты на JavaScript из Markdown файлов.
 
+![markdown to html](markdown-to-html.webp)
+
 Существует множество генераторов сайтов, блогов, документаций из md-файлов. Самые популярные и известные:
 
 - [Hugo](https://gohugo.io/)

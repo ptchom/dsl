@@ -9,11 +9,17 @@ import { PageSection } from "@/app/components/entities/page-section";
 
 export default async function NewsPage() {
   const posts = await getPublishedPosts();
-  const news = posts.filter(
-    (post) =>
-      post.category?.toLowerCase() === "news" &&
-      post.contentType === ContentType.News,
-  );
+  const news = posts
+    .filter(
+      (post) =>
+        post.category?.toLowerCase() === "news" &&
+        post.contentType === ContentType.News,
+    )
+    .sort((a, b) => {
+      const dateA = new Date(a.date!);
+      const dateB = new Date(b.date!);
+      return dateB.getTime() - dateA.getTime();
+    });
 
   // Group news into chunks of 3
   const newsGroups = [];

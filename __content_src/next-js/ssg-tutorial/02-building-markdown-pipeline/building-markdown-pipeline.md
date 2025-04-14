@@ -19,6 +19,8 @@ images: building-markdown-pipeline.webp
 
 Добавление поддержки Markdown в проект на Next.js — это не только возможность генерировать страницы из файлов, но и создание удобной структуры кода. В этом туториале мы разберём, как организовать удобный модуль обработки Markdown-файлов в проекте.
 
+![bкак организовать модуль обработки Markdown-файлов](building-markdown-pipeline.webp)
+
 ### Шаг 4 — добавляем поддержку Markdown
 
 Нам надо считать сами файлы и контент в них, а потом преобразовать markdown в то, что отобразится на сайте.
@@ -62,6 +64,8 @@ export interface FileReader {
 }
 ```
 
+![Интерфейс для чтения файлов](md-light.webp)
+
 ```typescript
 // Интерфейс для обработки markdown
 // markdown-processor.interface.ts
@@ -101,6 +105,7 @@ export interface MarkdownProcessor
 - Это делает их легко (в идеале) заменяемыми и поддерживаемыми.
 
 🧩 В связке с остальной архитектурой (например, `PostRepository`), эти интерфейсы также участвуют в **паттерне "Repository"** и поддерживают **Dependency Injection**.
+
 
 #### Сервисы
 
@@ -319,6 +324,9 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   return postRepository.getPostBySlug(slug);
 }
 ```
+
+![md-robo.webp](md-robo.webp)
+
 
 Через `index.ts` мы предоставляем удобный API для остальной части проекта. Такой подход называется паттерн Фасад — он позволяет изолировать сложную внутреннюю реализацию и дать удобную точку входа. Внешний код не знает ничего о `MarkdownProcessor`, `FileReader` или `PostRepository` — он просто вызывает `getPosts()`.
 

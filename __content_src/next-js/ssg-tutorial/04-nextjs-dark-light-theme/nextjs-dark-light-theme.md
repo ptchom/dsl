@@ -12,5 +12,10 @@ specialName: "next-jamstack"
 tags: [Next.js, TailwindCSS, Markdown, Темизация, UI, React]
 weight: 970
 slug: nextjs-dark-light-theme
-images: nextjs-dark-light-theme.webp
+images: theme-for-markdown.webp
 ---
+
+Светлая и тёмная темы. Сначала попробуем разобраться с одной из них, а потом уж добавим вторую. Я сам лично работаю в светлой теме. С неё и начнём.
+
+![theme-for-markdown.webp](theme-for-markdown.webp)
+![light-dark.webp](light-dark.webp)

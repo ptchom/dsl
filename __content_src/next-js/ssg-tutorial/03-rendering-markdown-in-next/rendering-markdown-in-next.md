@@ -12,19 +12,19 @@ specialName: "next-jamstack"
 tags: [Jamstack, SSG, "Next.js", Markdown, Routing, React]
 weight: 980
 slug: rendering-markdown-in-next
-images: rendering-markdown-in-next.webp
+images: markdown-pipeline.webp
 ---
 
 > Продолжение серии: [Архитектура модуля markdown для Jamstack на Next.js](http://dsl.by/next-js/jamstack/building-markdown-pipeline)
 
 Мы уже создали модуль для обработки Markdown. Теперь пора подключить его к интерфейсу. В этой статье мы:
 
+![markdown-pipeline.webp](markdown-pipeline.webp)
+
 - создадим динамические страницы постов
 - добавим список всех постов
 - подключим данные из Markdown в компоненты
 - применим SSG для генерации страниц на этапе сборки
-
----
 
 1. Первым делом делаем новую ветку:
 
@@ -147,9 +147,7 @@ export default async function ContentPage({
       </Link>
       <article>
         <h1 className="mb-6 text-4xl font-bold">{post.title}</h1>
-        <div
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
+        <div dangerouslySetInnerHTML={{ __html: post.content }} />
       </article>
     </div>
   );
@@ -163,7 +161,10 @@ export async function generateStaticParams() {
 }
 ```
 
-и второй странице `app/posts/page.tsx`:
+Достаточно важный момент обернуть наш импортируемый компонент в **dangerouslySetInnerHTML** `<div dangerouslySetInnerHTML={{ __html: post.content }} />`. Это позволяет нам вставить HTML-код, который мы получили из Markdown. Это важно, потому что мы не можем просто вставить HTML-код в JSX, так как он будет экранирован.
+
+
+Общая страница для раздела - страница `app/posts/page.tsx`:
 
 ```tsx
 import Link from "next/link";
@@ -219,22 +220,27 @@ const result = await remark()
   .process(markdown);
 ```
 
+![Внутри html markdown](markdown-inside.webp)
+
 **.use(gfm) от remark-gfm** включает поддержку GitHub Flavored Markdown:
 
-* Таблицы (|)
-* Чекбоксы (- [ ])
-* Автоматические ссылки
-* Удаление текста (~~удалённый~~)
-* Без этого remark не понимает расширения Markdown от GitHub.
+- Таблицы (|)
+- Чекбоксы (- [ ])
+- Автоматические ссылки
+- Удаление текста (~~удалённый~~)
+- Без этого remark не понимает расширения Markdown от GitHub.
+
+**.use(rehypePrettyCode, {...}) от rehype-pretty-code** это подсветка кода в блоках (js ... ). Использует темы, основанные на Shiki. В параметрах:
+
+- theme: задаёт цветовую схему (например, rose-pine-dawn)
+- keepBackground: true — сохраняет цвет фона блока
+
+Полный список тем с предосмотром - [тут](https://shiki.style/themes)
 
 **.use(remarkRehype) от remark-rehype** преобразует Markdown AST (remark) в HTML AST (rehype). Это "мост" между markdown и HTML.
 
 **.use(rehypeStringify) от rehype-stringify** преобразует HTML AST в HTML-строку. Это финальный шаг: ты получаешь HTML, готовый к вставке в страницу или рендеру.
 
-**.use(rehypePrettyCode, {...}) от rehype-pretty-code** это подсветка кода в блоках (js ... ). Использует темы, основанные на Shiki. В параметрах:
-* theme: задаёт цветовую схему (например, rose-pine-dawn)
-* keepBackground: true — сохраняет цвет фона блока
-
-Полный список тем с предосмотром - [тут](https://shiki.style/themes)
+![шаг с темизацией](theme-switcher.webp)
 
 Принципиально остался только шаг с темизацией. И мы рассмотрим его и тёмную со светлой темой в следующем шаге.
