@@ -106,7 +106,6 @@ export interface MarkdownProcessor
 
 🧩 В связке с остальной архитектурой (например, `PostRepository`), эти интерфейсы также участвуют в **паттерне "Repository"** и поддерживают **Dependency Injection**.
 
-
 #### Сервисы
 
 ```typescript
@@ -326,7 +325,6 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 ```
 
 ![md-robo.webp](md-robo.webp)
-
 
 Через `index.ts` мы предоставляем удобный API для остальной части проекта. Такой подход называется паттерн Фасад — он позволяет изолировать сложную внутреннюю реализацию и дать удобную точку входа. Внешний код не знает ничего о `MarkdownProcessor`, `FileReader` или `PostRepository` — он просто вызывает `getPosts()`.
 

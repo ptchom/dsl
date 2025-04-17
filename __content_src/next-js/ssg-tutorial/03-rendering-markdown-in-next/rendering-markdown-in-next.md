@@ -147,7 +147,10 @@ export default async function ContentPage({
       </Link>
       <article>
         <h1 className="mb-6 text-4xl font-bold">{post.title}</h1>
-        <div dangerouslySetInnerHTML={{ __html: post.content }} />
+        <div
+          // className="Здесь позже будут добавлены классы для темизации"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
       </article>
     </div>
   );
@@ -162,7 +165,6 @@ export async function generateStaticParams() {
 ```
 
 Достаточно важный момент обернуть наш импортируемый компонент в **dangerouslySetInnerHTML** `<div dangerouslySetInnerHTML={{ __html: post.content }} />`. Это позволяет нам вставить HTML-код, который мы получили из Markdown. Это важно, потому что мы не можем просто вставить HTML-код в JSX, так как он будет экранирован.
-
 
 Общая страница для раздела - страница `app/posts/page.tsx`:
 
