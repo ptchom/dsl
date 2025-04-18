@@ -45,11 +45,8 @@ npm i tailwind-merge @tailwindcss/typography -D
 
    Они могут или должны выглядеть примерно так:
 
-   ```
-   <div
-   className="prose"
-   dangerouslySetInnerHTML={{ __html: post.content }}
-   />
+   ```tsx
+   <div className="prose" dangerouslySetInnerHTML={{ __html: post.content }} />
    ```
 
    Classname конечно же можно расписать немного больше и подготовить к тёмной теме.
@@ -170,7 +167,7 @@ export default function ThemeToggleButton() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="px-4 py-2 border rounded"
+      className="rounded border px-4 py-2"
     >
       Сменить тему ({theme})
     </button>
@@ -182,13 +179,13 @@ export default function ThemeToggleButton() {
 
 ```tsx
 <ThemeProvider
-    attribute="class"
-    defaultTheme="system"
-    enableSystem
-    disableTransitionOnChange
+  attribute="class"
+  defaultTheme="system"
+  enableSystem
+  disableTransitionOnChange
 >
-    <ThemeToggleButton/>
-    <main className="container mx-auto px-4">{children}</main>
+  <ThemeToggleButton />
+  <main className="container mx-auto px-4">{children}</main>
 </ThemeProvider>
 ```
 
@@ -197,15 +194,15 @@ export default function ThemeToggleButton() {
 ```tsx
 import { SunIcon, MoonIcon } from "@heroicons/react/24/solid";
 <button
-    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-    type="button"
-    className="cursor-pointer rounded-md border-2 border-yellow-400 p-1.5 transition-colors duration-150 hover:bg-gray-100 active:bg-gray-200 dark:hover:bg-gray-800 dark:active:bg-gray-700"
-    title="Переключить тему"
-    aria-label="Переключить тему"
+  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+  type="button"
+  className="cursor-pointer rounded-md border-2 border-yellow-400 p-1.5 transition-colors duration-150 hover:bg-gray-100 active:bg-gray-200 dark:hover:bg-gray-800 dark:active:bg-gray-700"
+  title="Переключить тему"
+  aria-label="Переключить тему"
 >
-    <SunIcon className="h-4 w-4 text-yellow-400 dark:hidden" />
-    <MoonIcon className="hidden h-4 w-4 text-yellow-400 dark:block" />
-</button>
+  <SunIcon className="h-4 w-4 text-yellow-400 dark:hidden" />
+  <MoonIcon className="hidden h-4 w-4 text-yellow-400 dark:block" />
+</button>;
 ```
 
 Только поставьте для красивых иконок `@heroicons/react`:
@@ -218,19 +215,19 @@ npm i @heroicons/react
 
 ```tsx
 const { theme, systemTheme, resolvedTheme, setTheme } = useTheme();
-  // Логирование для отладки
-  useEffect(() => {
-    if (mounted) {
-      console.log({ systemTheme });
-      console.log({ resolvedTheme });
-      console.log({ theme });
-    }
-  }, [systemTheme, resolvedTheme, theme, mounted]);
+// Логирование для отладки
+useEffect(() => {
+  if (mounted) {
+    console.log({ systemTheme });
+    console.log({ resolvedTheme });
+    console.log({ theme });
+  }
+}, [systemTheme, resolvedTheme, theme, mounted]);
 ```
 
 Могу себе представить, что вы захотите кастомизировать немного некоторые стили. Вот пример стилизации обычными стилями, так и tailwind:
 
-``` css
+```css
 .markdown {
   max-width: 100ch;
   border: 2px solid orange;
@@ -245,10 +242,10 @@ const { theme, systemTheme, resolvedTheme, setTheme } = useTheme();
 
 Не забудьте только тогда новый класс к нашему компоненту добавить:
 
-```
+```tsx
 <div
-    className="markdown prose-sm sm:prose lg:prose-xl dark:prose-invert"
-    dangerouslySetInnerHTML={{ __html: post.content }}
+  className="markdown prose-sm sm:prose lg:prose-xl dark:prose-invert"
+  dangerouslySetInnerHTML={{ __html: post.content }}
 />
 ```
 
@@ -256,15 +253,15 @@ const { theme, systemTheme, resolvedTheme, setTheme } = useTheme();
 
 ```tsx
 <div
-    className={twMerge(
-        "markdown",
-        "dark:prose-invert",
-        "prose-sm sm:prose lg:prose-xl"
-    )}
-    dangerouslySetInnerHTML={{__html: post.content}}
+  className={twMerge(
+    "markdown",
+    "dark:prose-invert",
+    "prose-sm sm:prose lg:prose-xl",
+  )}
+  dangerouslySetInnerHTML={{ __html: post.content }}
 />
 ```
 
-Разложить длинные стили на части и сделать это как минимум более читаемым.
+Разложить длинные стили на части и сделать это как минимум более читаемым. Сейчас мы поделили наши классы на кастомные, светлые и тёмные. Если у вас километр тайлвинд стилей, то этот плагин сделан для вас.
 
 На этом всё. Я собираюсь снять видеоурок и вместе с ним выложу код на github.

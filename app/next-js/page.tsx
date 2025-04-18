@@ -47,24 +47,29 @@ export default async function NextJsPage() {
         <Link
           href="/next-js/jamstack"
           className={twMerge(
-            "inline-block rounded-2xl px-4 py-2 font-semibold shadow-md transition",
-            "bg-emerald-500 text-white hover:bg-emerald-600",
+            "block rounded-2xl bg-blue-400/50 px-4 py-3 shadow-md transition hover:bg-blue-400",
           )}
         >
-          <div className="flex flex-row gap-3">
+          <div className="flex flex-col items-center gap-4 sm:flex-row">
             <Image
               src={image}
               alt="jamstack"
-              width={200}
-              height={200}
-              className="mx-auto max-w-fit rounded-2xl border border-amber-300 p-1"
+              width={120}
+              height={120}
+              className="rounded-xl border border-blue-300 p-1"
             />
-            <div className="dark:hover:bg-green-900/40">
-              <strong>Курс по созданию Jamstack:</strong> Пошаговое руководство
-              по созданию сайта на Next.js с использованием Markdown-файлов.
+            <div className="text-left sm:text-start">
+              <strong className="block">Курс по созданию Jamstack:</strong>
+              Пошаговое руководство по созданию сайта на Next.js с
+              использованием Markdown-файлов.
             </div>
           </div>
         </Link>
+        <p className="text-sm text-gray-700">
+          Это не замена документации, а твой компас: он покажет направление,
+          упростит первые шаги и поможет быстрее перейти от теории к работающему
+          проекту.
+        </p>
       </div>
     </PageSection>
   );

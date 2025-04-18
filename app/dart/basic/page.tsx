@@ -3,7 +3,6 @@ import { BookOpenIcon } from "@heroicons/react/24/solid";
 import { Metadata } from "next";
 
 import { getPublishedPosts } from "@/app/_lib_/services";
-import { ContentType, Level } from "@/app/_lib_/types";
 import { AnnounceCard } from "@/app/components/entities/announce/announce-card";
 import { PageHeader } from "@/app/components/entities/page-header";
 import { PageSection } from "@/app/components/entities/page-section";

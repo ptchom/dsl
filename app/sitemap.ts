@@ -1,40 +1,54 @@
 import { MetadataRoute } from "next";
 
 import { mainUrl } from "@/app/_config_/config";
-import { getPublishedPosts } from "@/app/_lib_/services";
-import { Post } from "@/app/_lib_/types";
+import { getPublishedPosts, getTags } from "@/app/_lib_/services";
+import { Post, TagElement } from "@/app/_lib_/types";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const rawData: Post[] = await getPublishedPosts();
-  const data: Post[] = rawData.filter((item) => item !== null) as Post[];
+  const rawDataPosts = await getPublishedPosts();
+  const rawDataTags = await getTags();
 
-  // Формируем URL с помощью корректного объединения
-  const contentMap = data.map((article) => {
-    const postUrl = new URL(article.path, mainUrl).toString(); // Без двойных слэшей
+  const posts: Post[] = rawDataPosts.filter((item) => item !== null);
+  const tags: TagElement[] = rawDataTags.filter((item) => item !== null);
+
+  // Посты
+  const contentMap = posts.map((article) => {
+    const articleUrl = new URL(article.path, mainUrl).toString();
     return {
-      url: postUrl,
+      url: articleUrl,
       lastModified: article.date || new Date().toISOString(),
       changeFrequency: "monthly",
       priority: 1,
     };
   });
 
-  // Статические маршруты
+  // Теги
+  const tagMap = tags.map((tag) => {
+    const encodedTag = encodeURIComponent(tag.tag);
+    const tagUrl = new URL(`tags/${encodedTag}`, mainUrl).toString();
+    return {
+      url: tagUrl,
+      lastModified: new Date().toISOString(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    };
+  });
+
+  // Статические страницы
   const staticMap = [
     {
-      url: new URL("", mainUrl).toString(), // Главная страница
+      url: new URL("", mainUrl).toString(),
       lastModified: new Date().toISOString(),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: new URL("contact", mainUrl).toString(), // Страница "Контакты"
+      url: new URL("contact", mainUrl).toString(),
       lastModified: new Date().toISOString(),
       changeFrequency: "yearly",
       priority: 0.8,
     },
   ];
 
-  // Объединяем массивы
-  return [...staticMap, ...contentMap] as MetadataRoute.Sitemap;
+  return [...staticMap, ...contentMap, ...tagMap] as MetadataRoute.Sitemap;
 }

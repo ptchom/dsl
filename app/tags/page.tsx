@@ -1,5 +1,4 @@
 import Link from "next/link";
-
 import { twMerge } from "tailwind-merge";
 
 import { getTags } from "@/app/_lib_/services";

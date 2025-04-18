@@ -1,6 +1,6 @@
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
-import clsx from "clsx";
 import { FC } from "react";
+import { twMerge } from "tailwind-merge";
 
 interface MobileMenuButtonProps {
   isMenuOpen: boolean;
@@ -14,7 +14,7 @@ export const MobileMenuButton: FC<MobileMenuButtonProps> = ({
 }) => (
   <button
     onClick={onClick}
-    className={clsx("text-white")}
+    className={twMerge("text-white")}
     aria-label="Toggle menu"
   >
     {isMenuOpen ? (

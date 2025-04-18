@@ -37,9 +37,19 @@ export default function Home() {
                 <ArrowRightIcon className="ml-2 h-4 w-4 text-indigo-600 opacity-0 transition-opacity group-hover:opacity-100" />
               </Link>
             </li>
+            <li className="group transition-colors">
+              <Link
+                href="/next-js/jamstack"
+                className="flex items-center transition-all duration-300 ease-in-out hover:text-indigo-600"
+              >
+                <span className="border-b border-gray-300 transition-all group-hover:border-indigo-600">
+                  Туториал по созданию SSG веб страницы на - Next.js
+                </span>
+                <ArrowRightIcon className="ml-2 h-4 w-4 text-indigo-600 opacity-0 transition-opacity group-hover:opacity-100" />
+              </Link>
+            </li>
           </ul>
         </div>
-
         <div>
           <h3 className="my-3 flex items-center gap-3 text-xl font-semibold">
             <CogIcon className="h-6 w-6 text-indigo-600" />

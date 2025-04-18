@@ -1,7 +1,6 @@
 import { CalendarIcon, FolderIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 
-import { formatCompactDate } from "@/app/_lib_/services";
 import { Post } from "@/app/_lib_/types";
 
 export const SearchResults = ({ posts }: { posts: Post[] }) => {

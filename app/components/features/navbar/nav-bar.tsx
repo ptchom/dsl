@@ -1,14 +1,14 @@
 "use client";
 
 import { CodeBracketIcon } from "@heroicons/react/24/solid";
-import clsx from "clsx";
 import Link from "next/link";
+import { twMerge } from "tailwind-merge";
 
 import ThemeToggle from "@/app/_lib_/theme/theme-toggle";
 import { MobileMenuButton } from "@/app/components/features/navbar/mobile-menu-button";
 import { NavLinks } from "@/app/components/features/navbar/nav-links";
 
-import { useMenuToggle, useNavScroll, useTheme } from "./hooks";
+import { useMenuToggle, useNavScroll } from "./hooks";
 
 export const Navbar = () => {
   const scrolled = useNavScroll();
@@ -28,7 +28,7 @@ export const Navbar = () => {
               <span className="text-xl text-white">DSL.BY</span>
             </Link>
             {/* hidden lg:flex */}
-            <div className={clsx("hidden items-center md:flex")}>
+            <div className={twMerge("hidden items-center md:flex")}>
               <NavLinks />
               <ThemeToggle />
             </div>
