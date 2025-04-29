@@ -1,15 +1,17 @@
 ---
-draft: true
-title: "Тестовый заголовок"
-subtitle: "test subtitle"
-description: "Тестово описание статьи"
-date: "2020-03-16"
+draft: false
+title: ""
+subtitle: ""
+description: ""
+date: "15/05/2025"
 author: "andron13"
-category: JavaScript
-tags: [tag1, tag2, tag3, EventLoop]
-weight: 100
+category: "dart"
+level: "advanced"
+contentType: "lesson"
+tags: []
+weight: 87
 slug: test-slug
-images: ["test.png"]
+images: test.webp
 ---
 
 # Тестовая статья

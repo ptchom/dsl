@@ -8,7 +8,7 @@ author: "andron13"
 category: "dart"
 level: "basic"
 contentType: "lesson"
-tags: [тернарный оператор, операторы, условия, синтаксический сахар]
+tags: ["тернарный оператор", "операторы", "условия", "синтаксический сахар"]
 weight: 955
 slug: ternary-operator
 images: ternary-operator-case.webp
