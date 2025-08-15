@@ -13,9 +13,12 @@ export default function ThemeProvider({ children, ...props }: Props) {
   return (
     <NextThemesProvider
       {...props}
-      attribute="class"
-      defaultTheme="system"
       enableSystem
+      defaultTheme="system"
+      themes={["light", "dark"]}
+      attribute={["class", "data-mode"]}
+      storageKey="theme"
+      disableTransitionOnChange={false}
     >
       {children}
     </NextThemesProvider>

@@ -10,13 +10,14 @@ export default function ContactPage() {
         Технологии проекта
       </PageHeader>
 
-      <div className="mx-auto max-w-4xl rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white/40 dark:bg-neutral-900/30 px-6 py-6">
-        <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
-          <strong>Digital Smart Learning (DSL)</strong> — это платформа для обучения,
-          созданная с применением современных веб-технологий и удобных инструментов разработки.
+      <div className="mx-auto max-w-4xl rounded-xl border border-dashed border-neutral-300 bg-white/40 px-6 py-6 dark:border-neutral-700 dark:bg-neutral-900/30">
+        <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
+          <strong>Digital Smart Learning (DSL)</strong> — это платформа для
+          обучения, созданная с применением современных веб-технологий и удобных
+          инструментов разработки.
         </p>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 list-disc list-inside text-sm">
+        <ul className="grid list-inside list-disc grid-cols-1 gap-2 text-sm sm:grid-cols-2">
           <li>React 19 + Server Components</li>
           <li>Next.js 15 с App Router</li>
           <li>Tailwind CSS 4 + кастомные темы</li>
@@ -28,11 +29,15 @@ export default function ContactPage() {
         </ul>
       </div>
 
-      <PageHeader icon={EnvelopeIcon} iconColor="text-emerald-400" className="mt-12">
+      <PageHeader
+        icon={EnvelopeIcon}
+        iconColor="text-emerald-400"
+        className="mt-12"
+      >
         Контакты
       </PageHeader>
 
-      <div className="mx-auto max-w-4xl rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white/40 dark:bg-neutral-900/30 px-6 py-6 space-y-4">
+      <div className="mx-auto max-w-4xl space-y-4 rounded-xl border border-dashed border-neutral-300 bg-white/40 px-6 py-6 dark:border-neutral-700 dark:bg-neutral-900/30">
         <p className="text-sm leading-relaxed">
           Если у вас есть предложения, замечания или идеи по развитию проекта —
           буду рад обсудить.
@@ -62,7 +67,7 @@ export default function ContactPage() {
           </a>
         </div>
         <div className="text-sm">
-          <span className="font-medium">Песочница:</span>{" "}многоязычный{" "}
+          <span className="font-medium">Песочница:</span> многоязычный{" "}
           <a
             href="https://alcotest.dsl.by/"
             target="_blank"
@@ -72,7 +77,7 @@ export default function ContactPage() {
             alcotest.dsl.by — мини-калькулятор трезвости
           </a>
         </div>
-        <p className="text-xs text-muted-foreground pt-2">
+        <p className="text-muted-foreground pt-2 text-xs">
           Постараюсь ответить как можно скорее. Спасибо за интерес к проекту!
         </p>
       </div>

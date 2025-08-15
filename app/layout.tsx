@@ -36,7 +36,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="ru" className={roboto.variable}>
+    <html lang="ru" className={roboto.variable} suppressHydrationWarning>
       <body className="bg-gradient-custom flex min-h-screen flex-col antialiased">
         <ThemeProvider
           attribute="class"
