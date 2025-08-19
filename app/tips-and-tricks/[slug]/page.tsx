@@ -1,20 +1,24 @@
 import { BookOpenIcon } from "@heroicons/react/24/solid";
+import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Suspense } from "react";
 
 import {
+  getPostBySlug,
   getPostWithNavigation,
   getPublishedPosts,
 } from "@/app/_lib_/services/posts";
-import { NextPrevPageSection } from "@/app/components/entities/next-prev-page-section";
-import { PageBreadcrumbs } from "@/app/components/entities/page-breadcrums";
-import { PageHeader } from "@/app/components/entities/page-header";
-import { PageSection } from "@/app/components/entities/page-section";
-import { PostTechnicalBlock } from "@/app/components/entities/post-technical-block";
-import { ProseContainer } from "@/app/components/entities/prose-container";
-import { PostSkeleton } from "@/app/components/entities/skeletons/post-skeleton";
+import {
+  NextPrevPageSection,
+  PageBreadcrumbs,
+  PageHeader,
+  PageSection,
+  PostTechnicalBlock,
+  ProseContainer,
+} from "@/app/components/entities";
+import { PostSkeleton } from "@/app/components/entities/skeletons";
 
 export default async function PostDetailsPage({
   params,

@@ -1,13 +1,13 @@
 import { BookOpenIcon } from "@heroicons/react/24/solid";
+import { Metadata } from "next";
 import Link from "next/link";
 
 import { twMerge } from "tailwind-merge";
 
 import { getPublishedPosts } from "@/app/_lib_/services";
-import { ContentType, Level } from "@/app/_lib_/types";
-import { Teaser } from "@/app/components/entities/announce/teaser-card";
-import { PageHeader } from "@/app/components/entities/page-header";
-import { PageSection } from "@/app/components/entities/page-section";
+import { ContentType } from "@/app/_lib_/types";
+import { PageHeader , PageSection } from "@/app/components/entities";
+import { Teaser } from "@/app/components/entities/announce";
 
 export default async function TipsAndTricks() {
   const posts = await getPublishedPosts();
@@ -53,3 +53,36 @@ export default async function TipsAndTricks() {
     </PageSection>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Советы фронтендерам – DSL.BY",
+  description:
+    "Полезные советы и лучшие практики для фронтенд‑разработчиков: оптимизация, UX/UI, работа с React и Vue, чистый код и многое другое.",
+  keywords: [
+    "советы фронтендерам",
+    "frontend best practices",
+    "React советы",
+    "Vue советы",
+    "UI/UX",
+    "HTML CSS JavaScript",
+    "оптимизация",
+    "фронтенд разработка",
+    "лайфхаки",
+    "web разработка",
+  ],
+  authors: [{ name: "DSL.BY - Команда Digital Smart Learning" }],
+  creator: "Andrej Podlubnyj",
+  publisher: "DSL.BY - Digital Smart Learning",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    type: "website",
+    title: "Советы фронтендерам – DSL.BY",
+    description:
+      "Подборка полезных идей, лайфхаков и лучших практик для фронтенд‑разработчиков. Улучши свой код и пользовательский опыт вместе с DSL.BY.",
+    siteName: "DSL.BY - Digital Smart Learning",
+    images: ["/frontend-tips-cover.jpg"],
+  },
+};
