@@ -1,3 +1,5 @@
+// app/ux-ui/[slug]/page.tsx
+
 import { BookOpenIcon } from "@heroicons/react/24/solid";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -10,6 +12,7 @@ import {
   getPostWithNavigation,
   getPublishedPosts,
 } from "@/app/_lib_/services/posts";
+import { Post } from "@/app/_lib_/types";
 import {
   NextPrevPageSection,
   PageBreadcrumbs,
@@ -76,12 +79,37 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({
-  params,
-}: {
+                                         params,
+                                       }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  const { slug } = await params;
+  const post: Post | null = await getPostBySlug(slug);
+
+  if (!post) {
+    return {
+      title: "Post not found",
+      description: "The requested post does not exist.",
+    };
+  }
+
+  // Используем данные из поста для метаданных
   return {
-    title: "test",
-    description : "test",
+    title: post.title,
+    description: post.description || post.subtitle || "Article about web development",
+    openGraph: {
+      title: post.title,
+      description: post.description || post.subtitle,
+      type: "article",
+      publishedTime: typeof post.date === 'string' ? post.date : post.date?.toISOString(),
+      authors: post.author ? [post.author] : undefined,
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description || post.subtitle,
+    },
+    keywords: post.tags?.join(", "),
   };
 }

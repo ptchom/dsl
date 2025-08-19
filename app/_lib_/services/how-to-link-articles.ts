@@ -25,7 +25,7 @@ export function getPostUrl(
     seo: "/seo/",
     /*others*/
     news: "/news/",
-    "tips-and-tricks": "/tips-and-tricks/",
+    "ux-ui": "/ux-ui/",
   };
 
   const basePath = categoryPaths[category || ""] || "/content/";

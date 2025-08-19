@@ -5,14 +5,12 @@ subtitle: "Баланс между безопасностью и UX: прави�
 description: "Как валидировать формы на фронтенде, чтобы защитить данные и не отпугнуть пользователей. Типы валидации, UX-паттерны, обработка ошибок и лучшие практики для React, Vue и vanilla JS."
 date: "2025-08-15"
 author: "andron13"
-category: "tips-and-tricks"
+category: "ux-ui"
 level: "intermediate"
 contentType: "article"
-specialName: "form-validation-ux"
-tags:
-  ["валидация", "формы", "ux", "javascript", "react", "пользовательский опыт"]
+tags: ["валидация", "формы", "ux"]
 weight: 990
-slug: form-validation-without-losing-users
+slug: form-validation-ux
 images: form-validation-ux.webp
 ---
 

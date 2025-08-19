@@ -6,21 +6,21 @@ import { twMerge } from "tailwind-merge";
 
 import { getPublishedPosts } from "@/app/_lib_/services";
 import { ContentType } from "@/app/_lib_/types";
-import { PageHeader , PageSection } from "@/app/components/entities";
+import { PageHeader, PageSection } from "@/app/components/entities";
 import { Teaser } from "@/app/components/entities/announce";
 
-export default async function TipsAndTricks() {
+export default async function UxDesign() {
   const posts = await getPublishedPosts();
   const basicPosts = posts.filter(
     (post) =>
-      post.category?.toLowerCase() === "tips-and-tricks" &&
+      post.category?.toLowerCase() === "ux-ui" &&
       post.contentType === ContentType.Article,
   );
 
   return (
     <PageSection>
       <PageHeader icon={BookOpenIcon} iconColor="text-emerald-400">
-        Старт в Dart: online курс
+        UX-UI
       </PageHeader>
 
       <div className="flex flex-col gap-3 p-6">
