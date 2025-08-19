@@ -79,8 +79,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({
-                                         params,
-                                       }: {
+  params,
+}: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
@@ -93,15 +93,17 @@ export async function generateMetadata({
     };
   }
 
-  // Используем данные из поста для метаданных
+  const { title, description } = post;
   return {
-    title: post.title,
-    description: post.description || post.subtitle || "Article about web development",
+    title: title,
+    description:
+      description || post.subtitle || "Article about web development",
     openGraph: {
       title: post.title,
       description: post.description || post.subtitle,
       type: "article",
-      publishedTime: typeof post.date === 'string' ? post.date : post.date?.toISOString(),
+      publishedTime:
+        typeof post.date === "string" ? post.date : post.date?.toISOString(),
       authors: post.author ? [post.author] : undefined,
       tags: post.tags,
     },

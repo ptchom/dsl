@@ -6,7 +6,6 @@ description: "Как валидировать формы на фронтенде
 date: "2025-08-15"
 author: "andron13"
 category: "ux-ui"
-level: "intermediate"
 contentType: "article"
 tags: ["валидация", "формы", "ux"]
 weight: 990

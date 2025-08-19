@@ -29,7 +29,6 @@ export const PageBreadcrumbs: FC<PageBreadcrumbsProps> = ({
             <HomeIcon className="relative top-[-1px] mr-1 h-4 w-4" />
           </Link>
         </li>
-
         {/* Category link */}
         {post.category && (
           <>
