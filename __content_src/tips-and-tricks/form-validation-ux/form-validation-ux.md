@@ -219,5 +219,5 @@ images: form-validation-ux.webp
 
 ## Полезные ресурсы
 
-- [Baymard Institute: Form Usability](https://baymard.com/research/form-usability)
+- [Baymard Institute: 8 Recommendations for Creating Effective Input Fields](https://baymard.com/learn/input-fields)
 - [MDN: Client-side form validation](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation)
