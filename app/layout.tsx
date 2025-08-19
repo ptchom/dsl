@@ -37,13 +37,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className={roboto.variable} suppressHydrationWarning>
-      <body className="bg-gradient-custom flex min-h-screen flex-col antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+      <body
+        className="bg-gradient-custom flex min-h-screen flex-col antialiased"
+        suppressHydrationWarning
+      >
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-blue-600 focus:p-1 focus:text-white"

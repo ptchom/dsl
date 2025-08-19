@@ -74,3 +74,14 @@ export async function generateStaticParams() {
     slug: post.slug,
   }));
 }
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  return {
+    title: "test",
+    description : "test",
+  };
+}
