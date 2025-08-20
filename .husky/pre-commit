@@ -1,1 +1,1 @@
-npm run format:fix
+bash ./__my-configs/validate-staged.sh

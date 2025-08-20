@@ -12,13 +12,13 @@
     "build": "next build",
     "start": "next start",
     "copy-images": "sh app/_lib_/copy-images/copy-images.sh",
-    "typecheck": "tsc --noEmit",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
     "format:fix": "prettier --write \"./**/*.{ts,tsx,css,mjs,json,md}\"",
-    "ncu:check": "ncu",
-    "ncu:update": "ncu --interactive",
-    "ncu -u": "ncu -u"
+    "typecheck": "tsc --noEmit",
+    "fix:all": "npm run typecheck && npm run format:fix && npm run lint:fix",
+    "ncu -u": "ncu -u",
+    "prepare": "husky"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -31,6 +31,8 @@
     "use-debounce": "^10.0.5"
   },
   "devDependencies": {
+    "@commitlint/cli": "^19",
+    "@commitlint/config-conventional": "^19",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/postcss": "^4.1.12",
@@ -54,6 +56,7 @@
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "gray-matter": "^4.0.3",
     "husky": "^9.1.7",
+    "lint-staged": "^16",
     "npm-check-updates": "^18.0.2",
     "postcss": "^8.5.6",
     "prettier": "^3.6.2",
@@ -74,14 +77,5 @@
     "tailwindcss": "^4.1.12",
     "ts-node": "^10.9.2",
     "typescript": "^5"
-  },
-  "lint-staged": {
-    "**/*.{js,jsx,ts,tsx}": [
-      "npm run lint:fix",
-      "npm run format:fix"
-    ],
-    "**/*.{json,css,scss,md}": [
-      "npm run format:fix"
-    ]
   }
 }
