@@ -10,4 +10,5 @@ export enum Category {
   SEO = "seo",
   News = "news",
   Advertisement = "advertisement",
+  UXUI = "ux-ui",
 }

@@ -1,20 +1,27 @@
+// app/ux-ui/[slug]/page.tsx
+
 import { BookOpenIcon } from "@heroicons/react/24/solid";
+import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Suspense } from "react";
 
 import {
+  getPostBySlug,
   getPostWithNavigation,
   getPublishedPosts,
 } from "@/app/_lib_/services/posts";
-import { NextPrevPageSection } from "@/app/components/entities/next-prev-page-section";
-import { PageBreadcrumbs } from "@/app/components/entities/page-breadcrums";
-import { PageHeader } from "@/app/components/entities/page-header";
-import { PageSection } from "@/app/components/entities/page-section";
-import { PostTechnicalBlock } from "@/app/components/entities/post-technical-block";
-import { ProseContainer } from "@/app/components/entities/prose-container";
-import { PostSkeleton } from "@/app/components/entities/skeletons/post-skeleton";
+import { Post } from "@/app/_lib_/types";
+import {
+  NextPrevPageSection,
+  PageBreadcrumbs,
+  PageHeader,
+  PageSection,
+  PostTechnicalBlock,
+  ProseContainer,
+} from "@/app/components/entities";
+import { PostSkeleton } from "@/app/components/entities/skeletons";
 
 export default async function PostDetailsPage({
   params,
@@ -69,4 +76,42 @@ export async function generateStaticParams() {
   return posts.map((post) => ({
     slug: post.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post: Post | null = await getPostBySlug(slug);
+
+  if (!post) {
+    return {
+      title: "Post not found",
+      description: "The requested post does not exist.",
+    };
+  }
+
+  const { title, description } = post;
+  return {
+    title: title,
+    description:
+      description || post.subtitle || "Article about web development",
+    openGraph: {
+      title: post.title,
+      description: post.description || post.subtitle,
+      type: "article",
+      publishedTime:
+        typeof post.date === "string" ? post.date : post.date?.toISOString(),
+      authors: post.author ? [post.author] : undefined,
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description || post.subtitle,
+    },
+    keywords: post.tags?.join(", "),
+  };
 }
