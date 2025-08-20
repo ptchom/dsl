@@ -36,7 +36,7 @@ const eslintConfig = [
         },
       ],
       "react-hooks/rules-of-hooks": "error",
-      "react-hooks/exhaustive-deps": "warn",
+      "react-hooks/exhaustive-deps": "off",
       "comma-dangle": ["error", "only-multiline"],
       "react/prop-types": "off",
       "react/display-name": "off",
@@ -53,6 +53,13 @@ const eslintConfig = [
       "@typescript-eslint/no-unused-vars": "off",
       "import/no-unresolved": "off",
     },
+  },
+  {
+    ignores: [
+      "**/node_modules/**", // Внешние зависимости
+      ".next/**", // Собранные файлы
+      "__content/**", // Content
+    ],
   },
 ];
 
